@@ -6,69 +6,313 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#5b3aa6">
   <title>X MART Bread Order Calculator</title>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
   <style>
-    :root{--purple:#5b3aa6;--purple-dark:#452b86;--ink:#252238;--muted:#777487;--line:#e9e6f0;--bg:#f7f6fa;--green:#198754;--red:#c0394a;--amber:#a86a12}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .shell{max-width:1080px;margin:0 auto;padding:24px 18px 48px}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .mark{width:44px;height:44px;border-radius:14px;background:var(--purple);color:white;display:grid;place-items:center;font-weight:900;font-size:22px}
-    .brand h1{font-size:18px;margin:0;letter-spacing:.02em}
-    .brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.12em}
-    .pill{font-size:11px;font-weight:700;color:var(--purple);background:#eee8fb;padding:6px 10px;border-radius:99px;white-space:nowrap}
-    .hero{background:linear-gradient(120deg,#5b3aa6,#795bc0);color:white;border-radius:22px;padding:26px;margin-bottom:18px;box-shadow:0 12px 30px #5b3aa61c}
-    .hero h2{font-size:26px;margin:0 0 5px}
-    .hero p{margin:0;color:#eee8ff}
-    .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:18px}
-    .card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #25164d08}
-    .card h3{font-size:16px;margin:0 0 4px}
-    .sub{color:var(--muted);font-size:12px;margin:0 0 18px}
-    .field{margin:14px 0}
-    .field label{display:block;font-size:12px;font-weight:750;color:#59566a;margin-bottom:6px}
-    .field input,.field select{width:100%;border:1px solid #ded9e9;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit;outline:none}
-    .field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #5b3aa615}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .switch{display:flex;gap:6px;background:#f2eff8;padding:4px;border-radius:12px}
-    .switch button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;color:var(--muted);font-weight:700;cursor:pointer}
-    .switch button.active{background:white;color:var(--purple);box-shadow:0 2px 8px #21134410}
-    .hint{font-size:11px;color:var(--muted);margin-top:5px}
-    .calc{background:#f6f3fc;border:1px solid #e9e1f7;border-radius:15px;padding:17px;margin-top:16px}
-    .metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .metric small{display:block;color:var(--muted);font-size:11px}
-    .metric strong{display:block;font-size:25px;margin-top:3px;overflow-wrap:anywhere}
-    .result{border-top:1px solid #e5ddf2;margin-top:15px;padding-top:14px}
-    .result small{color:var(--muted);font-weight:750;font-size:11px;letter-spacing:.06em}
-    .qty{font-size:36px;font-weight:850;color:var(--green);line-height:1.2}
-    .upload{border:1.5px dashed #cfc5e2;border-radius:14px;padding:18px;text-align:center;background:#fbfaff}
-    .upload input{max-width:100%;margin-top:10px}
-    .hidden{display:none!important}
-    .foot{font-size:11px;color:var(--muted);text-align:center;margin-top:22px}
-    .note{background:#fff7e9;border:1px solid #f3e1bd;color:#765012;padding:12px;border-radius:12px;font-size:12px;margin-top:14px}
-    .status{padding:11px 13px;border-radius:10px;font-size:12px;margin-top:12px;display:none}
-    .status.show{display:block}
-    .status.ok{background:#eaf7ef;color:#17683d}
-    .status.err{background:#fff0f1;color:#a52b3a}
-    .status.warn{background:#fff6e7;color:#89550c}
-    .btn{border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:750;cursor:pointer}
-    .primary{background:var(--purple);color:white}
-    .primary:hover{background:var(--purple-dark)}
-    .secondary{background:#f0edf6;color:var(--purple)}
-    .full{width:100%;margin-top:12px}
-    @media(max-width:760px){
-      .layout{grid-template-columns:1fr}
-      .hero{padding:21px}
-      .hero h2{font-size:22px}
-      .shell{padding:16px 12px 34px}
-      .card{padding:16px}
-      .top{align-items:flex-start}
-      .two{gap:8px}
+    :root {
+      --purple:#5b3aa6;
+      --purple-dark:#452b86;
+      --ink:#252238;
+      --muted:#777487;
+      --line:#e9e6f0;
+      --bg:#f7f6fa;
+      --green:#198754;
+      --red:#c0394a;
+      --amber:#a86a12;
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+
+    .shell {
+      max-width:1080px;
+      margin:0 auto;
+      padding:24px 18px 48px;
+    }
+
+    .top {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:22px;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .mark {
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background:var(--purple);
+      color:white;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      font-size:22px;
+    }
+
+    .brand h1 {
+      font-size:18px;
+      margin:0;
+      letter-spacing:.02em;
+    }
+
+    .brand p {
+      margin:2px 0 0;
+      color:var(--muted);
+      font-size:11px;
+      letter-spacing:.12em;
+    }
+
+    .pill {
+      font-size:11px;
+      font-weight:700;
+      color:var(--purple);
+      background:#eee8fb;
+      padding:6px 10px;
+      border-radius:99px;
+      white-space:nowrap;
+    }
+
+    .hero {
+      background:linear-gradient(120deg,#5b3aa6,#795bc0);
+      color:white;
+      border-radius:22px;
+      padding:26px;
+      margin-bottom:18px;
+      box-shadow:0 12px 30px #5b3aa61c;
+    }
+
+    .hero h2 {
+      font-size:26px;
+      margin:0 0 5px;
+    }
+
+    .hero p {
+      margin:0;
+      color:#eee8ff;
+    }
+
+    .layout {
+      display:grid;
+      grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);
+      gap:18px;
+    }
+
+    .card {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:20px;
+      box-shadow:0 5px 18px #25164d08;
+    }
+
+    .card h3 {
+      font-size:16px;
+      margin:0 0 4px;
+    }
+
+    .sub {
+      color:var(--muted);
+      font-size:12px;
+      margin:0 0 18px;
+    }
+
+    .field { margin:14px 0; }
+
+    .field label {
+      display:block;
+      font-size:12px;
+      font-weight:750;
+      color:#59566a;
+      margin-bottom:6px;
+    }
+
+    .field input,
+    .field select {
+      width:100%;
+      border:1px solid #ded9e9;
+      border-radius:10px;
+      padding:11px 12px;
+      background:#fff;
+      color:var(--ink);
+      font:inherit;
+      outline:none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color:var(--purple);
+      box-shadow:0 0 0 3px #5b3aa615;
+    }
+
+    .two {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .switch {
+      display:flex;
+      gap:6px;
+      background:#f2eff8;
+      padding:4px;
+      border-radius:12px;
+    }
+
+    .switch button {
+      flex:1;
+      border:0;
+      background:transparent;
+      padding:9px;
+      border-radius:9px;
+      color:var(--muted);
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .switch button.active {
+      background:white;
+      color:var(--purple);
+      box-shadow:0 2px 8px #21134410;
+    }
+
+    .hint {
+      font-size:11px;
+      color:var(--muted);
+      margin-top:5px;
+    }
+
+    .calc {
+      background:#f6f3fc;
+      border:1px solid #e9e1f7;
+      border-radius:15px;
+      padding:17px;
+      margin-top:16px;
+    }
+
+    .metrics {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .metric small {
+      display:block;
+      color:var(--muted);
+      font-size:11px;
+    }
+
+    .metric strong {
+      display:block;
+      font-size:25px;
+      margin-top:3px;
+      overflow-wrap:anywhere;
+    }
+
+    .result {
+      border-top:1px solid #e5ddf2;
+      margin-top:15px;
+      padding-top:14px;
+    }
+
+    .result small {
+      color:var(--muted);
+      font-weight:750;
+      font-size:11px;
+      letter-spacing:.06em;
+    }
+
+    .qty {
+      font-size:36px;
+      font-weight:850;
+      color:var(--green);
+      line-height:1.2;
+    }
+
+    .hidden { display:none!important; }
+
+    .foot {
+      font-size:11px;
+      color:var(--muted);
+      text-align:center;
+      margin-top:22px;
+    }
+
+    .note {
+      background:#fff7e9;
+      border:1px solid #f3e1bd;
+      color:#765012;
+      padding:12px;
+      border-radius:12px;
+      font-size:12px;
+      margin-top:14px;
+    }
+
+    .status {
+      padding:11px 13px;
+      border-radius:10px;
+      font-size:12px;
+      margin-top:12px;
+      display:none;
+    }
+
+    .status.show { display:block; }
+    .status.ok { background:#eaf7ef;color:#17683d; }
+    .status.err { background:#fff0f1;color:#a52b3a; }
+    .status.warn { background:#fff6e7;color:#89550c; }
+
+    .btn {
+      border:0;
+      border-radius:11px;
+      padding:12px 16px;
+      font:inherit;
+      font-weight:750;
+      cursor:pointer;
+    }
+
+    .primary {
+      background:var(--purple);
+      color:white;
+    }
+
+    .primary:hover { background:var(--purple-dark); }
+
+    .secondary {
+      background:#f0edf6;
+      color:var(--purple);
+    }
+
+    .full {
+      width:100%;
+      margin-top:12px;
+    }
+
+    @media(max-width:760px) {
+      .layout { grid-template-columns:1fr; }
+      .hero { padding:21px; }
+      .hero h2 { font-size:22px; }
+      .shell { padding:16px 12px 34px; }
+      .card { padding:16px; }
+      .top { align-items:flex-start; }
+      .two { gap:8px; }
     }
   </style>
 </head>
+
 <body>
 <div class="shell">
+
   <header class="top">
     <div class="brand">
       <div class="mark">X</div>
@@ -86,9 +330,22 @@
   </section>
 
   <div class="layout">
+
     <main class="card">
       <h3>Calculate recommended order quantity</h3>
       <p class="sub">Enter your branch's figures. Nothing is submitted or saved as an order.</p>
+
+      <div class="field">
+        <label for="branch">Select your branch</label>
+        <select id="branch">
+          <option value="MF">MF</option>
+          <option value="DW">DW</option>
+          <option value="TN01">TN01</option>
+          <option value="FN">FN</option>
+          <option value="DT">DT</option>
+        </select>
+        <p class="hint">Sales data loads automatically from your branch's Google Sheet.</p>
+      </div>
 
       <div class="field">
         <label for="orderDate">Order date</label>
@@ -126,7 +383,7 @@
         <label>Daily sales method</label>
         <div class="switch">
           <button type="button" id="manualMode" class="active">Manual input</button>
-          <button type="button" id="averageMode">Excel average</button>
+          <button type="button" id="averageMode">Google Sheets average</button>
         </div>
       </div>
 
@@ -146,12 +403,16 @@
             </select>
           </div>
           <div>
-            <label for="averageSales">Excel average</label>
+            <label for="averageSales">Sales average</label>
             <input id="averageSales" value="—" readonly>
           </div>
         </div>
-        <p class="hint" id="averageHint">Upload a bread sales Excel file in the Sales Data section below.</p>
-        <button class="btn secondary" id="loadAverage" type="button">Calculate sales average</button>
+
+        <p class="hint" id="averageHint">Select a branch to load its sales data.</p>
+
+        <button class="btn secondary" id="loadAverage" type="button">
+          Calculate sales average
+        </button>
       </div>
 
       <div class="field">
@@ -171,43 +432,55 @@
 
       <div class="calc">
         <div class="metrics">
+
           <div class="metric">
             <small>Days until expected arrival</small>
             <strong id="preArrivalDays">—</strong>
           </div>
+
           <div class="metric">
             <small>Expected arrival → next arrival</small>
             <strong id="coverage">—</strong>
           </div>
+
           <div class="metric">
             <small>Daily sales</small>
             <strong id="dailyMetric">18</strong>
           </div>
+
           <div class="metric">
             <small>Current stock</small>
             <strong id="stockMetric">60</strong>
           </div>
+
           <div class="metric">
             <small>Orders on the way</small>
             <strong id="onWayMetric">0</strong>
           </div>
+
           <div class="metric">
             <small>Safety stock</small>
             <strong id="safetyMetric">18</strong>
           </div>
+
           <div class="metric">
             <small>Target stock</small>
             <strong id="target">—</strong>
           </div>
+
           <div class="metric">
             <small>Projected stock at expected arrival</small>
             <strong id="availableMetric">—</strong>
           </div>
+
         </div>
 
         <div class="result">
           <small>RECOMMENDED ORDER QUANTITY</small>
-          <div><span class="qty" id="recommended">—</span> <b>PCS</b></div>
+          <div>
+            <span class="qty" id="recommended">—</span>
+            <b>PCS</b>
+          </div>
           <p class="hint" id="formula">Choose valid arrival dates to calculate.</p>
         </div>
       </div>
@@ -227,111 +500,129 @@
       <p class="sub">Use this calculator whenever your branch prepares a bread order.</p>
 
       <div class="note" style="margin-top:0">
-        <b>1. Select your dates</b><br>
+        <b>1. Select your branch</b><br>
+        Choose your branch. Its sales data will load automatically from Google Sheets.
+      </div>
+
+      <div class="note">
+        <b>2. Select your dates</b><br>
         Choose the order date, expected arrival date, and next arrival date. The calculator counts order date through the day before expected arrival, then expected arrival through the day before next arrival.
       </div>
 
       <div class="note">
-        <b>2. Enter stock</b><br>
+        <b>3. Enter stock</b><br>
         Enter current bread stock and quantities already on the way that are expected to arrive before the selected expected arrival date.
       </div>
 
       <div class="note">
-        <b>3. Enter daily sales</b><br>
-        Type the average manually, or upload your branch's bread sales Excel file and calculate its average.
+        <b>4. Enter daily sales</b><br>
+        Use manual input or calculate the average from your branch's Google Sheets sales data.
       </div>
 
       <div class="note">
-        <b>4. Set safety stock</b><br>
+        <b>5. Set safety stock</b><br>
         Choose one day, half a day, or enter a quantity manually.
       </div>
 
       <div class="note">
-        <b>5. Check the result</b><br>
+        <b>6. Check the result</b><br>
         The calculator estimates stock remaining when the selected arrival arrives, then calculates how much is needed until the next arrival.
       </div>
 
       <p class="hint">
-        This calculator does not submit, store, or share branch order details. Excel sales data is processed in this browser session only.
+        This calculator does not submit, store, or share branch order details.
       </p>
     </aside>
+
   </div>
 
   <section class="card" style="margin-top:18px" id="salesData">
-    <h3>Sales Data · Excel upload</h3>
-    <p class="sub">Upload the bread sales report for this branch. The file is read in your browser and is not uploaded to Google Sheets.</p>
+    <h3>Branch Sales Data · Google Sheets</h3>
+    <p class="sub">Sales data is loaded automatically from the selected branch's sales sheet.</p>
 
-    <div class="upload">
-      <b>Choose bread sales Excel report</b><br>
-      <span class="hint">Supported files: .xlsx, .xls, .csv</span><br>
-      <input id="salesFile" type="file" accept=".xlsx,.xls,.csv">
+    <div id="salesInfo" class="hint">
+      Waiting to load branch sales data...
     </div>
 
-    <div id="fileInfo" class="hint" style="margin-top:12px">No file selected.</div>
     <div id="salesStatus" class="status"></div>
 
     <div class="note">
-      Your file should contain a date column and a sales quantity column. Each recorded date is counted once; if a date has multiple rows, those quantities are added together before calculating the average. Only dates with recorded rows are included.
+      <b>Sales data source:</b><br>
+      MF, DW, TN01, FN and DT each have their own sales tab in the shared Google Sheet. Only recorded sales dates are included when calculating the average.
     </div>
   </section>
 
   <p class="foot">X MART Bread Order Calculator · For branch use</p>
+
 </div>
 
 <script>
+  // Google Apps Script connection
+  const APPS_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycby-yLOfe-NQjYPgpaeMcH4XE6tY4BlNIg-uXPAS0H3vGzcG7FSsSWpodHz2GkMoYtHDdA/exec";
+
   let salesRows = [];
-  let salesMode = 'manual';
+  let salesMode = "manual";
   let loadedAverage = null;
+  let salesLoadRequest = 0;
 
   const $ = id => document.getElementById(id);
 
   function localISO(date = new Date()) {
     return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
-      .toISOString().slice(0,10);
+      .toISOString().slice(0, 10);
   }
 
   function parseISO(value) {
     if (!value) return null;
-    const parts = value.split('-').map(Number);
+
+    const parts = value.split("-").map(Number);
+
     if (parts.length !== 3 || parts.some(n => !n)) return null;
-    return new Date(parts[0], parts[1]-1, parts[2], 12);
+
+    return new Date(parts[0], parts[1] - 1, parts[2], 12);
   }
 
   function dayDifference(start, end) {
     const a = parseISO(start);
     const b = parseISO(end);
+
     if (!a || !b) return null;
+
     return Math.round((b - a) / 86400000);
   }
 
   function currentDaily() {
-    return salesMode === 'manual'
-      ? Number($('manualSales').value || 0)
+    return salesMode === "manual"
+      ? Number($("manualSales").value || 0)
       : Number(loadedAverage ?? 0);
   }
 
   function getSafetyStock(daily) {
-    const mode = $('safetyStockMode').value;
+    const mode = $("safetyStockMode").value;
 
-    if (mode === '1day') return Math.ceil(daily);
-    if (mode === 'halfday') return Math.ceil(daily * 0.5);
+    if (mode === "1day") return Math.ceil(daily);
+    if (mode === "halfday") return Math.ceil(daily * 0.5);
 
-    return Math.max(0, Math.ceil(Number($('manualSafetyStock').value || 0)));
+    return Math.max(
+      0,
+      Math.ceil(Number($("manualSafetyStock").value || 0))
+    );
   }
 
   function calculate() {
-    const stock = Math.max(0, Number($('stock').value || 0));
-    const onWay = Math.max(0, Number($('onTheWay').value || 0));
+    const stock = Math.max(0, Number($("stock").value || 0));
+    const onWay = Math.max(0, Number($("onTheWay").value || 0));
     const daily = Math.max(0, currentDaily());
 
     const daysBeforeArrival = dayDifference(
-      $('orderDate').value,
-      $('arrival').value
+      $("orderDate").value,
+      $("arrival").value
     );
 
     const coverageDays = dayDifference(
-      $('arrival').value,
-      $('nextArrival').value
+      $("arrival").value,
+      $("nextArrival").value
     );
 
     const safety = getSafetyStock(daily);
@@ -342,8 +633,6 @@
       coverageDays !== null &&
       coverageDays > 0;
 
-    // First period: order date is included, expected arrival is excluded.
-    // Second period: expected arrival is included, next arrival is excluded.
     const salesBeforeArrival = validDates
       ? Math.ceil(daily * daysBeforeArrival)
       : null;
@@ -364,37 +653,37 @@
       ? Math.max(0, target - projectedStock)
       : null;
 
-    $('preArrivalDays').textContent =
-      validDates ? daysBeforeArrival : '—';
+    $("preArrivalDays").textContent =
+      validDates ? daysBeforeArrival : "—";
 
-    $('coverage').textContent =
-      validDates ? coverageDays : '—';
+    $("coverage").textContent =
+      validDates ? coverageDays : "—";
 
-    $('dailyMetric').textContent = daily;
-    $('stockMetric').textContent = stock;
-    $('onWayMetric').textContent = onWay;
-    $('safetyMetric').textContent = safety;
+    $("dailyMetric").textContent = daily;
+    $("stockMetric").textContent = stock;
+    $("onWayMetric").textContent = onWay;
+    $("safetyMetric").textContent = safety;
 
-    $('target').textContent =
-      target === null ? '—' : target;
+    $("target").textContent =
+      target === null ? "—" : target;
 
-    $('availableMetric').textContent =
-      projectedStock === null ? '—' : projectedStock;
+    $("availableMetric").textContent =
+      projectedStock === null ? "—" : projectedStock;
 
-    $('recommended').textContent =
-      qty === null ? '—' : qty;
+    $("recommended").textContent =
+      qty === null ? "—" : qty;
 
     if (!validDates) {
-      $('formula').textContent =
-        'Choose dates where order date ≤ expected arrival date < next arrival date.';
+      $("formula").textContent =
+        "Choose dates where order date ≤ expected arrival date < next arrival date.";
 
-      $('dateHint').textContent =
-        'Order date must be on or before expected arrival, and next arrival must be later than expected arrival.';
+      $("dateHint").textContent =
+        "Order date must be on or before expected arrival, and next arrival must be later than expected arrival.";
     } else {
-      $('formula').textContent =
+      $("formula").textContent =
         `Target ${target} − [current ${stock} − pre-arrival sales ${salesBeforeArrival} + incoming ${onWay}] = ${qty} pcs`;
 
-      $('dateHint').textContent =
+      $("dateHint").textContent =
         `${daysBeforeArrival} day(s) from order date to expected arrival (order date included); ${coverageDays} day(s) from expected arrival to next arrival (expected arrival included). Orders on the way are counted as arriving before the selected expected arrival.`;
     }
 
@@ -416,177 +705,199 @@
   function showStatus(id, message, type) {
     const el = $(id);
     el.textContent = message;
-    el.className = 'status show ' + type;
+    el.className = "status show " + type;
   }
 
   function setMode(mode) {
     salesMode = mode;
 
-    $('manualMode').classList.toggle('active', mode === 'manual');
-    $('averageMode').classList.toggle('active', mode === 'average');
+    $("manualMode").classList.toggle("active", mode === "manual");
+    $("averageMode").classList.toggle("active", mode === "average");
 
-    $('manualBox').classList.toggle('hidden', mode !== 'manual');
-    $('averageBox').classList.toggle('hidden', mode !== 'average');
+    $("manualBox").classList.toggle("hidden", mode !== "manual");
+    $("averageBox").classList.toggle("hidden", mode !== "average");
 
-    calculate();
+    if (mode === "average") {
+      calculateSalesAverage();
+    } else {
+      calculate();
+    }
   }
 
-  $('manualMode').addEventListener('click', () => setMode('manual'));
-  $('averageMode').addEventListener('click', () => setMode('average'));
+  $("manualMode").addEventListener("click", () => setMode("manual"));
+  $("averageMode").addEventListener("click", () => setMode("average"));
 
-  $('safetyStockMode').addEventListener('change', () => {
-    $('manualSafetyBox').classList.toggle(
-      'hidden',
-      $('safetyStockMode').value !== 'manual'
+  $("safetyStockMode").addEventListener("change", () => {
+    $("manualSafetyBox").classList.toggle(
+      "hidden",
+      $("safetyStockMode").value !== "manual"
     );
+
     calculate();
   });
 
   [
-    'orderDate',
-    'arrival',
-    'nextArrival',
-    'stock',
-    'onTheWay',
-    'manualSales',
-    'manualSafetyStock'
+    "orderDate",
+    "arrival",
+    "nextArrival",
+    "stock",
+    "onTheWay",
+    "manualSales",
+    "manualSafetyStock"
   ].forEach(id => {
-    $(id).addEventListener('input', calculate);
+    $(id).addEventListener("input", () => {
+      if (id === "orderDate" && salesMode === "average") {
+        calculateSalesAverage();
+      } else {
+        calculate();
+      }
+    });
   });
 
-  function headerKey(value) {
-    return String(value || '')
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g,'');
-  }
+  // Convert Google Sheets dates into YYYY-MM-DD.
+  function normalizeSheetDate(value) {
+    const s = String(value || "").trim();
 
-  function excelDate(value) {
-    if (value instanceof Date && !isNaN(value)) {
-      return localISO(value);
-    }
-
-    if (typeof value === 'number' && window.XLSX) {
-      const parsed = XLSX.SSF.parse_date_code(value);
-
-      if (parsed) {
-        return `${parsed.y}-${String(parsed.m).padStart(2,'0')}-${String(parsed.d).padStart(2,'0')}`;
-      }
-    }
-
-    const s = String(value || '').trim();
-
-    let m = s.match(/^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})/);
-
-    if (m) {
-      return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
-    }
-
-    m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
-
-    if (m) {
-      return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+      return s;
     }
 
     const d = new Date(s);
-    return isNaN(d) ? '' : localISO(d);
+
+    if (isNaN(d.getTime())) return "";
+
+    return localISO(d);
   }
 
-  $('salesFile').addEventListener('change', async event => {
+  // Load sales data for the selected branch.
+  function loadBranchSales(branch) {
+    const requestId = ++salesLoadRequest;
+
     salesRows = [];
     loadedAverage = null;
-    $('averageSales').value = '—';
 
-    const file = event.target.files[0];
+    $("averageSales").value = "Loading...";
+    $("averageHint").textContent = "Connecting to Google Sheets...";
 
-    if (!file) {
-      $('fileInfo').textContent = 'No file selected.';
-      calculate();
-      return;
-    }
-
-    try {
-      const buffer = await file.arrayBuffer();
-
-      const workbook = XLSX.read(buffer, {
-        type: 'array',
-        cellDates: true
-      });
-
-      const rows = XLSX.utils.sheet_to_json(
-        workbook.Sheets[workbook.SheetNames[0]],
-        {header:1, defval:''}
-      );
-
-      if (rows.length < 2) {
-        throw new Error('The file needs a heading row and at least one sales row.');
-      }
-
-      const headers = rows[0].map(headerKey);
-
-      const dateIndex = headers.findIndex(h =>
-        ['date','salesdate','transactiondate','businessdate'].includes(h)
-      );
-
-      const qtyIndex = headers.findIndex(h =>
-        ['salesqty','qty','quantity','salesquantity','soldqty','netsalesqty','units'].includes(h)
-      );
-
-      if (dateIndex < 0 || qtyIndex < 0) {
-        throw new Error('Could not find the date and sales quantity columns. Please use headings such as Date and Sales Qty.');
-      }
-
-      salesRows = rows.slice(1)
-        .filter(r => r.some(v => v !== '' && v !== null))
-        .map(r => ({
-          date: excelDate(r[dateIndex]),
-          qty: Number(String(r[qtyIndex]).replace(/,/g,''))
-        }))
-        .filter(r =>
-          r.date &&
-          Number.isFinite(r.qty) &&
-          r.qty >= 0
-        );
-
-      if (!salesRows.length) {
-        throw new Error('No valid dated sales rows were found in this file.');
-      }
-
-      const distinctDays = new Set(salesRows.map(r => r.date)).size;
-
-      $('fileInfo').textContent =
-        `${file.name} · ${salesRows.length} sales rows · ${distinctDays} recorded sales days loaded in this browser.`;
-
-      showStatus(
-        'salesStatus',
-        'Excel file loaded successfully. Select Excel average and calculate the average.',
-        'ok'
-      );
-
-    } catch (error) {
-      salesRows = [];
-      $('fileInfo').textContent = error.message;
-      showStatus('salesStatus', error.message, 'err');
-    }
+    $("salesInfo").textContent = "Loading " + branch + " sales...";
+    $("salesStatus").className = "status";
 
     calculate();
-  });
 
-  $('loadAverage').addEventListener('click', () => {
+    return new Promise((resolve, reject) => {
+      const callbackName = "xmartSalesCallback" + requestId;
+      const script = document.createElement("script");
+
+      window[callbackName] = function(data) {
+        delete window[callbackName];
+        script.remove();
+
+        if (requestId !== salesLoadRequest) {
+          resolve();
+          return;
+        }
+
+        if (!data || !data.success) {
+          reject(new Error(data?.error || "Could not load sales data."));
+          return;
+        }
+
+        salesRows = (data.rows || [])
+          .map(row => ({
+            date: normalizeSheetDate(row.date),
+            qty: Number(row.salesQty)
+          }))
+          .filter(row =>
+            row.date &&
+            Number.isFinite(row.qty) &&
+            row.qty >= 0
+          );
+
+        $("salesInfo").textContent =
+          branch + " · " + salesRows.length + " sales records loaded.";
+
+        if (salesRows.length) {
+          showStatus(
+            "salesStatus",
+            branch + " sales data loaded successfully!",
+            "ok"
+          );
+
+          $("averageHint").textContent =
+            "Sales data is ready. Select a period and calculate the average.";
+        } else {
+          showStatus(
+            "salesStatus",
+            "No sales records found for " + branch + ".",
+            "warn"
+          );
+
+          $("averageHint").textContent =
+            "No recorded sales data is available for this branch.";
+        }
+
+        if (salesMode === "average") {
+          calculateSalesAverage();
+        } else {
+          calculate();
+        }
+
+        resolve(data);
+      };
+
+      script.onerror = function() {
+        delete window[callbackName];
+        script.remove();
+
+        if (requestId === salesLoadRequest) {
+          $("salesInfo").textContent =
+            "Unable to connect to Google Sheets.";
+
+          showStatus(
+            "salesStatus",
+            "Connection failed. Please refresh the page and try again.",
+            "err"
+          );
+
+          $("averageSales").value = "Unavailable";
+
+          $("averageHint").textContent =
+            "Please check your internet connection or contact Admin.";
+
+          calculate();
+        }
+
+        reject(new Error("Google Sheets connection failed."));
+      };
+
+      script.src =
+        APPS_SCRIPT_URL +
+        "?branch=" + encodeURIComponent(branch) +
+        "&callback=" + callbackName +
+        "&_=" + Date.now();
+
+      document.body.appendChild(script);
+    });
+  }
+
+  // Calculate the average from recorded sales dates.
+  function calculateSalesAverage() {
     if (!salesRows.length) {
       loadedAverage = null;
-      $('averageSales').value = 'No file';
-      $('averageHint').textContent =
-        'Upload a bread sales Excel file first.';
+      $("averageSales").value = "No data";
+
+      $("averageHint").textContent =
+        "No sales data is available. Please select another branch or use manual input.";
+
       calculate();
       return;
     }
 
     const anchor =
-      parseISO($('orderDate').value) ||
+      parseISO($("orderDate").value) ||
       parseISO(localISO());
 
-    const period = Number($('averageDays').value);
+    const period = Number($("averageDays").value);
 
     const start = new Date(anchor);
     start.setDate(start.getDate() - (period - 1));
@@ -607,37 +918,63 @@
 
     if (!totalsByDate.size) {
       loadedAverage = null;
-      $('averageSales').value = 'No data';
-      $('averageHint').textContent =
-        `No recorded bread sales found between ${startISO} and ${endISO}.`;
+      $("averageSales").value = "No data";
+
+      $("averageHint").textContent =
+        `No recorded sales found between ${startISO} and ${endISO}.`;
+
       calculate();
       return;
     }
 
     const total = [...totalsByDate.values()]
-      .reduce((sum,n) => sum+n,0);
+      .reduce((sum, n) => sum + n, 0);
 
     const recordedDays = totalsByDate.size;
 
     loadedAverage = total / recordedDays;
 
-    $('averageSales').value =
-      `${loadedAverage.toFixed(2)} pcs/day`;
+    $("averageSales").value =
+      loadedAverage.toFixed(2) + " pcs/day";
 
-    $('averageHint').textContent =
+    $("averageHint").textContent =
       `${total} pcs total ÷ ${recordedDays} recorded sales days (${startISO} to ${endISO}).`;
 
     calculate();
+  }
+
+  $("loadAverage").addEventListener(
+    "click",
+    calculateSalesAverage
+  );
+
+  $("averageDays").addEventListener("change", () => {
+    calculateSalesAverage();
   });
 
-  // Each branch selects its own dates. No fixed ordering schedule.
+  // When the branch changes, load its own sales data.
+  $("branch").addEventListener("change", async () => {
+    const branch = $("branch").value;
+
+    try {
+      await loadBranchSales(branch);
+    } catch (error) {
+      console.error(error);
+    }
+  });
+
+  // Initialize calculator.
   const today = localISO();
 
-  $('orderDate').value = today;
-  $('arrival').value = '';
-  $('nextArrival').value = '';
+  $("orderDate").value = today;
+  $("arrival").value = "";
+  $("nextArrival").value = "";
 
   calculate();
+
+  // Automatically load the default branch.
+  loadBranchSales($("branch").value).catch(console.error);
+
 </script>
 </body>
 </html>
