@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,76 +9,784 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root{--purple:#5b3aa6;--purple-dark:#452b86;--ink:#252238;--muted:#777487;--line:#e9e6f0;--bg:#f7f6fa;--green:#198754;--red:#c0394a;--amber:#a86a12}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .shell{max-width:1080px;margin:0 auto;padding:24px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:var(--purple);color:white;display:grid;place-items:center;font-weight:900;font-size:22px}.brand h1{font-size:18px;margin:0;letter-spacing:.02em}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.12em}.pill{font-size:11px;font-weight:700;color:var(--purple);background:#eee8fb;padding:6px 10px;border-radius:99px}
-    .hero{background:linear-gradient(120deg,#5b3aa6,#795bc0);color:white;border-radius:22px;padding:26px;margin-bottom:18px;box-shadow:0 12px 30px #5b3aa61c}.hero h2{font-size:26px;margin:0 0 5px}.hero p{margin:0;color:#eee8ff}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:white;color:var(--muted);padding:10px 15px;border-radius:12px;font-weight:700;cursor:pointer}.tab.active{background:var(--purple);border-color:var(--purple);color:white}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #25164d08}.card h3{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}.field{margin:14px 0}.field label{display:block;font-size:12px;font-weight:750;color:#59566a;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #ded9e9;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #5b3aa615}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.switch{display:flex;gap:6px;background:#f2eff8;padding:4px;border-radius:12px}.switch button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;color:var(--muted);font-weight:700;cursor:pointer}.switch button.active{background:white;color:var(--purple);box-shadow:0 2px 8px #21134410}.hint{font-size:11px;color:var(--muted);margin-top:5px}.calc{background:#f6f3fc;border:1px solid #e9e1f7;border-radius:15px;padding:17px;margin-top:16px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:25px;margin-top:3px}.result{border-top:1px solid #e5ddf2;margin-top:15px;padding-top:14px}.result small{color:var(--muted);font-weight:750;font-size:11px;letter-spacing:.06em}.qty{font-size:36px;font-weight:850;color:var(--green);line-height:1.2}.btn{border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:750;cursor:pointer}.primary{background:var(--purple);color:white}.primary:hover{background:var(--purple-dark)}.secondary{background:#f0edf6;color:var(--purple)}.btn:disabled{opacity:.5;cursor:not-allowed}.full{width:100%;margin-top:12px}.status{padding:11px 13px;border-radius:10px;font-size:12px;margin-top:12px;display:none}.status.show{display:block}.status.ok{background:#eaf7ef;color:#17683d}.status.err{background:#fff0f1;color:#a52b3a}.status.warn{background:#fff6e7;color:#89550c}.list{display:grid;gap:10px}.order{padding:12px;border:1px solid var(--line);border-radius:12px}.order strong{font-size:13px}.order small{display:block;color:var(--muted);margin-top:3px}.upload{border:1.5px dashed #cfc5e2;border-radius:14px;padding:18px;text-align:center;background:#fbfaff}.upload input{max-width:100%;margin-top:10px}.hidden{display:none!important}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:22px}.note{background:#fff7e9;border:1px solid #f3e1bd;color:#765012;padding:12px;border-radius:12px;font-size:12px;margin-top:14px}
-    @media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:21px}.hero h2{font-size:22px}.shell{padding:16px 12px 34px}.card{padding:16px}.top{align-items:flex-start}.two{gap:8px}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .shell{max-width:1080px;margin:0 auto;padding:24px 18px 48px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .mark{width:44px;height:44px;border-radius:14px;background:var(--purple);color:white;display:grid;place-items:center;font-weight:900;font-size:22px}
+    .brand h1{font-size:18px;margin:0;letter-spacing:.02em}
+    .brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.12em}
+    .pill{font-size:11px;font-weight:700;color:var(--purple);background:#eee8fb;padding:6px 10px;border-radius:99px}
+    .hero{background:linear-gradient(120deg,#5b3aa6,#795bc0);color:white;border-radius:22px;padding:26px;margin-bottom:18px;box-shadow:0 12px 30px #5b3aa61c}
+    .hero h2{font-size:26px;margin:0 0 5px}
+    .hero p{margin:0;color:#eee8ff}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+    .tab{border:1px solid var(--line);background:white;color:var(--muted);padding:10px 15px;border-radius:12px;font-weight:700;cursor:pointer}
+    .tab.active{background:var(--purple);border-color:var(--purple);color:white}
+    .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #25164d08}
+    .card h3{font-size:16px;margin:0 0 4px}
+    .sub{color:var(--muted);font-size:12px;margin:0 0 18px}
+    .field{margin:14px 0}
+    .field label{display:block;font-size:12px;font-weight:750;color:#59566a;margin-bottom:6px}
+    .field input,.field select,.field textarea{width:100%;border:1px solid #ded9e9;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit;outline:none}
+    .field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #5b3aa615}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .switch{display:flex;gap:6px;background:#f2eff8;padding:4px;border-radius:12px}
+    .switch button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;color:var(--muted);font-weight:700;cursor:pointer}
+    .switch button.active{background:white;color:var(--purple);box-shadow:0 2px 8px #21134410}
+    .hint{font-size:11px;color:var(--muted);margin-top:5px}
+    .calc{background:#f6f3fc;border:1px solid #e9e1f7;border-radius:15px;padding:17px;margin-top:16px}
+    .metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .metric small{display:block;color:var(--muted);font-size:11px}
+    .metric strong{display:block;font-size:25px;margin-top:3px}
+    .result{border-top:1px solid #e5ddf2;margin-top:15px;padding-top:14px}
+    .result small{color:var(--muted);font-weight:750;font-size:11px;letter-spacing:.06em}
+    .qty{font-size:36px;font-weight:850;color:var(--green);line-height:1.2}
+    .btn{border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:750;cursor:pointer}
+    .primary{background:var(--purple);color:white}
+    .primary:hover{background:var(--purple-dark)}
+    .secondary{background:#f0edf6;color:var(--purple)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .full{width:100%;margin-top:12px}
+    .status{padding:11px 13px;border-radius:10px;font-size:12px;margin-top:12px;display:none}
+    .status.show{display:block}
+    .status.ok{background:#eaf7ef;color:#17683d}
+    .status.err{background:#fff0f1;color:#a52b3a}
+    .status.warn{background:#fff6e7;color:#89550c}
+    .list{display:grid;gap:10px}
+    .order{padding:12px;border:1px solid var(--line);border-radius:12px}
+    .order strong{font-size:13px}
+    .order small{display:block;color:var(--muted);margin-top:3px}
+    .upload{border:1.5px dashed #cfc5e2;border-radius:14px;padding:18px;text-align:center;background:#fbfaff}
+    .upload input{max-width:100%;margin-top:10px}
+    .hidden{display:none!important}
+    .foot{font-size:11px;color:var(--muted);text-align:center;margin-top:22px}
+    .note{background:#fff7e9;border:1px solid #f3e1bd;color:#765012;padding:12px;border-radius:12px;font-size:12px;margin-top:14px}
+    @media(max-width:760px){
+      .layout{grid-template-columns:1fr}
+      .hero{padding:21px}
+      .hero h2{font-size:22px}
+      .shell{padding:16px 12px 34px}
+      .card{padding:16px}
+      .top{align-items:flex-start}
+      .two{gap:8px}
+    }
   </style>
 </head>
 <body>
 <div class="shell">
-  <header class="top"><div class="brand"><div class="mark">X</div><div><h1>X MART</h1><p>STORE ORDERING ASSISTANT</p></div></div><span class="pill">PROTOTYPE V1 · ONE STORE</span></header>
-  <section class="hero"><h2>Ordering Center</h2><p>Simple stock checks. Clear order recommendations.</p></section>
-  <nav class="nav"><button class="tab active" data-tab="bread">🥐 Bread Ordering</button><button class="tab" data-tab="sales">▤ Sales Data</button><button class="tab" data-tab="history">◷ Order History</button></nav>
+  <header class="top">
+    <div class="brand">
+      <div class="mark">X</div>
+      <div><h1>X MART</h1><p>STORE ORDERING ASSISTANT</p></div>
+    </div>
+    <span class="pill">PROTOTYPE V1 · ONE STORE</span>
+  </header>
+
+  <section class="hero">
+    <h2>Ordering Center</h2>
+    <p>Simple stock checks. Clear order recommendations.</p>
+  </section>
+
+  <nav class="nav">
+    <button class="tab active" data-tab="bread">🥐 Bread Ordering</button>
+    <button class="tab" data-tab="sales">▤ Sales Data</button>
+    <button class="tab" data-tab="history">◷ Order History</button>
+  </nav>
 
   <section id="bread" class="panel">
     <div class="layout">
       <div class="card">
-        <h3>Bread order calculator</h3><p class="sub">Enter today's stock and sales to calculate the suggested order.</p>
+        <h3>Bread order calculator</h3>
+        <p class="sub">Enter today's stock and sales to calculate the suggested order.</p>
+
         <div class="two">
-          <div class="field"><label for="store">Store</label><input id="store" value="Store 01" readonly></div>
-          <div class="field"><label for="orderDate">Order date</label><input id="orderDate" type="date"></div>
+          <div class="field">
+            <label for="store">Store</label>
+            <input id="store" value="Store 01" readonly>
+          </div>
+          <div class="field">
+            <label for="orderDate">Order date</label>
+            <input id="orderDate" type="date">
+          </div>
         </div>
-        <div class="field"><label for="cycle">Ordering schedule</label><select id="cycle"><option value="monday">Monday order → Wednesday arrival (6-day coverage)</option><option value="thursday">Thursday order → Saturday arrival (7-day coverage)</option></select></div>
-        <div class="two"><div class="field"><label for="arrival">Expected arrival</label><input id="arrival" type="date"></div><div class="field"><label for="nextArrival">Next arrival</label><input id="nextArrival" type="date"></div></div>
-        <div class="two"><div class="field"><label for="productCode">Product code</label><input id="productCode" value="B001"></div><div class="field"><label for="productName">Product name</label><input id="productName" value="Milk Bread"></div></div>
-        <div class="field"><label for="stock">Current stock (pcs)</label><input id="stock" type="number" min="0" step="1" value="60"></div>
-        <div class="field"><label>Daily sales method</label><div class="switch"><button type="button" id="manualMode" class="active">Manual input</button><button type="button" id="averageMode">Excel average</button></div></div>
-        <div id="manualBox" class="field"><label for="manualSales">Estimated daily sales (pcs/day)</label><input id="manualSales" type="number" min="0" step="0.1" value="18"></div>
-        <div id="averageBox" class="field hidden"><div class="two"><div><label for="averageDays">Sales period</label><select id="averageDays"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></div><div><label>Excel average</label><input id="averageSales" value="—" readonly></div></div><p class="hint" id="averageHint">Import your Excel sales report in the Sales Data tab, then load the average.</p><button class="btn secondary" id="loadAverage" type="button">Load sales average</button></div>
-        <div class="calc"><div class="metrics"><div class="metric"><small>Coverage days</small><strong id="coverage">6</strong></div><div class="metric"><small>Target stock</small><strong id="target">108</strong></div><div class="metric"><small>Current stock</small><strong id="stockMetric">60</strong></div><div class="metric"><small>Daily sales</small><strong id="dailyMetric">18</strong></div></div><div class="result"><small>RECOMMENDED ORDER QUANTITY</small><div><span class="qty" id="recommended">48</span> <b>PCS</b></div><p class="hint" id="formula">(18 × 6 days) − 60 stock = 48 pcs</p></div></div>
-        <div class="field"><label for="notes">Notes (optional)</label><textarea id="notes" rows="2" placeholder="Add a note for this order"></textarea></div>
-        <button class="btn primary full" id="saveOrder">Confirm and save order</button><div id="orderStatus" class="status"></div>
-        <div class="note"><b>Prototype rule:</b> order quantity = (daily sales × coverage days) − current stock, minimum 0. Confirm the official delivery-day stock-count rule and any safety stock before using this for live ordering.</div>
+
+        <div class="field">
+          <label for="cycle">Ordering schedule</label>
+          <select id="cycle">
+            <option value="monday">Monday order → Wednesday arrival (6-day coverage)</option>
+            <option value="thursday">Thursday order → Saturday arrival (7-day coverage)</option>
+          </select>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="arrival">Expected arrival</label>
+            <input id="arrival" type="date">
+          </div>
+          <div class="field">
+            <label for="nextArrival">Next arrival</label>
+            <input id="nextArrival" type="date">
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="productCode">Product code</label>
+            <input id="productCode" value="B001">
+          </div>
+          <div class="field">
+            <label for="productName">Product name</label>
+            <input id="productName" value="Milk Bread">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="stock">Current stock (pcs)</label>
+          <input id="stock" type="number" min="0" step="1" value="60">
+        </div>
+
+        <div class="field">
+          <label>Daily sales method</label>
+          <div class="switch">
+            <button type="button" id="manualMode" class="active">Manual input</button>
+            <button type="button" id="averageMode">Excel average</button>
+          </div>
+        </div>
+
+        <div id="manualBox" class="field">
+          <label for="manualSales">Estimated daily sales (pcs/day)</label>
+          <input id="manualSales" type="number" min="0" step="0.1" value="18">
+        </div>
+
+        <div id="averageBox" class="field hidden">
+          <div class="two">
+            <div>
+              <label for="averageDays">Sales period</label>
+              <select id="averageDays">
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+              </select>
+            </div>
+            <div>
+              <label>Excel average</label>
+              <input id="averageSales" value="—" readonly>
+            </div>
+          </div>
+          <p class="hint" id="averageHint">Import your Excel sales report in the Sales Data tab, then load the average.</p>
+          <button class="btn secondary" id="loadAverage" type="button">Load sales average</button>
+        </div>
+
+        <!-- SAFETY STOCK -->
+        <div class="field">
+          <label for="safetyStockMode">Safety stock</label>
+          <select id="safetyStockMode">
+            <option value="1day">1 day of sales</option>
+            <option value="halfday">0.5 day of sales</option>
+            <option value="manual">Manual input</option>
+          </select>
+          <p class="hint">Extra stock to protect against unexpected demand.</p>
+        </div>
+
+        <div id="manualSafetyBox" class="field hidden">
+          <label for="manualSafetyStock">Manual safety stock (pcs)</label>
+          <input id="manualSafetyStock" type="number" min="0" step="1" value="0">
+        </div>
+
+        <div class="calc">
+          <div class="metrics">
+            <div class="metric">
+              <small>Coverage days</small>
+              <strong id="coverage">6</strong>
+            </div>
+            <div class="metric">
+              <small>Daily sales</small>
+              <strong id="dailyMetric">18</strong>
+            </div>
+            <div class="metric">
+              <small>Current stock</small>
+              <strong id="stockMetric">60</strong>
+            </div>
+            <div class="metric">
+              <small>Safety stock</small>
+              <strong id="safetyMetric">18</strong>
+            </div>
+            <div class="metric">
+              <small>Target stock</small>
+              <strong id="target">126</strong>
+            </div>
+          </div>
+
+          <div class="result">
+            <small>RECOMMENDED ORDER QUANTITY</small>
+            <div><span class="qty" id="recommended">66</span> <b>PCS</b></div>
+            <p class="hint" id="formula">Daily sales × coverage + safety stock − current stock</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" rows="2" placeholder="Add a note for this order"></textarea>
+        </div>
+
+        <button class="btn primary full" id="saveOrder">Confirm and save order</button>
+        <div id="orderStatus" class="status"></div>
+
+        <div class="note">
+          <b>Calculation rule:</b>
+          Target stock = (daily sales × coverage days) + safety stock.
+          Order quantity = target stock − current stock, minimum 0.
+        </div>
       </div>
-      <aside class="card"><h3>How to use</h3><p class="sub">Follow these four steps each order day.</p><div class="list"><div class="order"><strong>01 · Select schedule</strong><small>Choose Monday or Thursday ordering cycle.</small></div><div class="order"><strong>02 · Enter current stock</strong><small>Count the bread available in the store.</small></div><div class="order"><strong>03 · Check daily sales</strong><small>Enter manually or load the Excel-based average.</small></div><div class="order"><strong>04 · Confirm quantity</strong><small>Review the recommendation and save the order.</small></div></div><div class="note">This prototype is configured for one test store: Store 01. Do not enter confidential or customer information.</div></aside>
+
+      <aside class="card">
+        <h3>How to use</h3>
+        <p class="sub">Follow these five steps each order day.</p>
+        <div class="list">
+          <div class="order"><strong>01 · Select schedule</strong><small>Choose Monday or Thursday ordering cycle.</small></div>
+          <div class="order"><strong>02 · Enter current stock</strong><small>Count the bread available in the store.</small></div>
+          <div class="order"><strong>03 · Check daily sales</strong><small>Enter manually or load the Excel-based average.</small></div>
+          <div class="order"><strong>04 · Set safety stock</strong><small>Choose 1 day, half day, or manual quantity.</small></div>
+          <div class="order"><strong>05 · Confirm quantity</strong><small>Review the recommendation and save the order.</small></div>
+        </div>
+        <div class="note">This prototype is configured for one test store: Store 01. Do not enter confidential or customer information.</div>
+      </aside>
     </div>
   </section>
 
-  <section id="sales" class="panel hidden"><div class="layout"><div class="card"><h3>Import sales from Excel</h3><p class="sub">Upload an .xlsx, .xls or .csv file. The first row must contain column headings.</p><div class="upload"><b>Choose Excel sales report</b><br><span class="hint">Required columns: Date, Product Code, Product Name, Sales Qty</span><br><input id="salesFile" type="file" accept=".xlsx,.xls,.csv"></div><div id="fileInfo" class="hint" style="margin-top:12px">No file selected.</div><button id="importSales" class="btn primary full" disabled>Import sales into Google Sheets</button><div id="salesStatus" class="status"></div></div><aside class="card"><h3>Expected Excel format</h3><p class="sub">Column headings should be in the first row.</p><div class="order"><strong>Date</strong><small>2026/12/01</small></div><div class="order"><strong>Product Code</strong><small>B001</small></div><div class="order"><strong>Product Name</strong><small>Milk Bread</small></div><div class="order"><strong>Sales Qty</strong><small>18</small></div><div class="note">For accurate averages, include dates with zero sales as rows with quantity 0. Importing the same report twice will duplicate its sales records.</div></aside></div></section>
+  <section id="sales" class="panel hidden">
+    <div class="layout">
+      <div class="card">
+        <h3>Import sales from Excel</h3>
+        <p class="sub">Upload an .xlsx, .xls or .csv file. The first row must contain column headings.</p>
+        <div class="upload">
+          <b>Choose Excel sales report</b><br>
+          <span class="hint">Required columns: Date, Product Code, Product Name, Sales Qty</span><br>
+          <input id="salesFile" type="file" accept=".xlsx,.xls,.csv">
+        </div>
+        <div id="fileInfo" class="hint" style="margin-top:12px">No file selected.</div>
+        <button id="importSales" class="btn primary full" disabled>Import sales into Google Sheets</button>
+        <div id="salesStatus" class="status"></div>
+      </div>
 
-  <section id="history" class="panel hidden"><div class="card"><h3>Recent bread orders</h3><p class="sub">The latest saved records from the Google Sheets database.</p><button class="btn secondary" id="refreshHistory">Refresh history</button><div id="historyList" class="list" style="margin-top:14px"><p class="hint">Connect the backend and load order history.</p></div><div id="historyStatus" class="status"></div></div></section>
+      <aside class="card">
+        <h3>Expected Excel format</h3>
+        <p class="sub">Column headings should be in the first row.</p>
+        <div class="order"><strong>Date</strong><small>2026/12/01</small></div>
+        <div class="order"><strong>Product Code</strong><small>B001</small></div>
+        <div class="order"><strong>Product Name</strong><small>Milk Bread</small></div>
+        <div class="order"><strong>Sales Qty</strong><small>18</small></div>
+        <div class="note">For accurate averages, include dates with zero sales as rows with quantity 0. Importing the same report twice will duplicate its sales records.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="history" class="panel hidden">
+    <div class="card">
+      <h3>Recent bread orders</h3>
+      <p class="sub">The latest saved records from the Google Sheets database.</p>
+      <button class="btn secondary" id="refreshHistory">Refresh history</button>
+      <div id="historyList" class="list" style="margin-top:14px">
+        <p class="hint">Connect the backend and load order history.</p>
+      </div>
+      <div id="historyStatus" class="status"></div>
+    </div>
+  </section>
+
   <p class="foot">X MART Ordering Assistant · Prototype V1 · Store 01</p>
 </div>
+
 <script>
-  // Paste your deployed Google Apps Script Web App URL here. It should end in /exec.
   const API_URL = 'https://script.google.com/macros/s/AKfycbzDmcBi02KIsPkc66YcfPDlQuTVjYSNYU_bUDELxDhdrjqFlmbOJXhpWbz-5u1qQpFV1A/exec';
+
   let salesRowsToImport = [];
   let salesMode = 'manual';
   let loadedAverage = null;
+
   const $ = id => document.getElementById(id);
-  const isConfigured = () => API_URL.startsWith('https://script.google.com/macros/s/') && API_URL.endsWith('/exec');
-  const todayISO = () => { const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
-  function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
-  function updateDates(){const d=$('orderDate').value||todayISO();const mon=$('cycle').value==='monday';$('arrival').value=addDays(d,mon?2:2);$('nextArrival').value=addDays(d,mon?5:5);$('coverage').textContent=mon?'6':'7';calculate()}
-  function currentDaily(){return salesMode==='manual'?Number($('manualSales').value||0):Number(loadedAverage||0)}
-  function calculate(){const stock=Math.max(0,Number($('stock').value||0));const daily=Math.max(0,currentDaily());const days=$('cycle').value==='monday'?6:7;const target=Math.ceil(daily*days);const qty=Math.max(0,target-stock);$('coverage').textContent=days;$('target').textContent=target;$('stockMetric').textContent=stock;$('dailyMetric').textContent=daily;$('recommended').textContent=qty;$('formula').textContent=`(${daily} × ${days} days) − ${stock} stock = ${qty} pcs`;return {stock,daily,days,target,qty}}
-  function status(id,msg,type){const el=$(id);el.textContent=msg;el.className='status show '+type}
-  function jsonp(params){return new Promise((resolve,reject)=>{if(!isConfigured())return reject(new Error('Backend URL has not been added yet.'));const cb='xmartCb'+Date.now()+Math.floor(Math.random()*1000);const script=document.createElement('script');const timer=setTimeout(()=>{cleanup();reject(new Error('The server did not respond. Check your Apps Script deployment URL and access settings.'));},15000);function cleanup(){clearTimeout(timer);delete window[cb];script.remove()}window[cb]=data=>{cleanup();resolve(data)};script.onerror=()=>{cleanup();reject(new Error('Could not connect to Google Apps Script.'))};script.src=API_URL+'?'+new URLSearchParams({...params,callback:cb}).toString();document.body.appendChild(script)})}
-  async function postData(payload){if(!isConfigured())throw new Error('Backend URL has not been added yet.');await fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});}
-  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('hidden',p.id!==btn.dataset.tab));if(btn.dataset.tab==='history')loadHistory()}));
-  function setMode(mode){salesMode=mode;$('manualMode').classList.toggle('active',mode==='manual');$('averageMode').classList.toggle('active',mode==='average');$('manualBox').classList.toggle('hidden',mode!=='manual');$('averageBox').classList.toggle('hidden',mode!=='average');calculate()}
-  $('manualMode').onclick=()=>setMode('manual');$('averageMode').onclick=()=>setMode('average');
-  ['stock','manualSales','cycle','orderDate'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='cycle'||id==='orderDate')updateDates();else calculate()}));
-  $('loadAverage').onclick=async()=>{try{const data=await jsonp({action:'average',productCode:$('productCode').value.trim(),days:$('averageDays').value});if(!data.ok)throw new Error(data.error);if(!data.hasData){loadedAverage=null;$('averageSales').value='No data';$('averageHint').textContent='No sales rows found. Import an Excel report first.';calculate();return}loadedAverage=data.average;$('averageSales').value=data.average+' pcs/day';$('averageHint').textContent=`${data.totalSales} pcs total ÷ ${data.days} calendar days.`;calculate()}catch(e){status('orderStatus',e.message,'err')}};
-  $('saveOrder').onclick=async()=>{try{const c=calculate();if(!$('productCode').value.trim()||!$('productName').value.trim())throw new Error('Enter a product code and product name.');if(salesMode==='average'&&loadedAverage===null)throw new Error('Load a sales average first, or switch to Manual input.');const orderId='XM-'+Date.now();const payload={action:'saveOrder',orderId,orderDate:$('orderDate').value,productCode:$('productCode').value.trim(),productName:$('productName').value.trim(),cycle:$('cycle').value,currentStock:c.stock,dailySales:c.daily,salesMode,coverageDays:c.days,targetStock:c.target,recommendedQty:c.qty,arrivalDate:$('arrival').value,nextArrivalDate:$('nextArrival').value,notes:$('notes').value};$('saveOrder').disabled=true;await postData(payload);status('orderStatus','Order submitted. Checking Google Sheets for confirmation…','warn');let found=false;for(let i=0;i<6;i++){await new Promise(r=>setTimeout(r,1800));const check=await jsonp({action:'findOrder',orderId});if(check.found){found=true;break}}if(found){status('orderStatus',`Saved successfully. Order ${orderId}: ${c.qty} pcs.`, 'ok')}else{status('orderStatus','The submission was sent, but confirmation was not received yet. Please refresh Order History before submitting again to avoid duplicates.','warn')}}catch(e){status('orderStatus',e.message,'err')}finally{$('saveOrder').disabled=false}};
-  function normalizeDate(v){if(v instanceof Date)return v.toISOString().slice(0,10);if(typeof v==='number'&&window.XLSX){const p=XLSX.SSF.parse_date_code(v);if(p)return `${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`}const d=new Date(v);if(!isNaN(d.getTime()))return d.toISOString().slice(0,10);return String(v||'').trim()}
-  function headerKey(s){return String(s||'').trim().toLowerCase().replace(/[ _-]/g,'')}
-  $('salesFile').addEventListener('change',async e=>{salesRowsToImport=[];const file=e.target.files[0];$('importSales').disabled=true;if(!file){$('fileInfo').textContent='No file selected.';return}try{const data=await file.arrayBuffer();const wb=XLSX.read(data,{type:'array',cellDates:true});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});if(rows.length<2)throw new Error('The file needs a heading row and at least one sales row.');const headers=rows[0].map(headerKey);const find=names=>headers.findIndex(h=>names.includes(h));const ix={date:find(['date','salesdate','transactiondate']),code:find(['productcode','code','itemcode','barcode','sku']),name:find(['productname','name','itemname','description']),qty:find(['salesqty','qty','quantity','salesquantity','soldqty'])};if(Object.values(ix).some(i=>i<0))throw new Error('Missing columns. Required headings: Date, Product Code, Product Name, Sales Qty.');salesRowsToImport=rows.slice(1).filter(r=>r.some(v=>v!==''&&v!==null)).map(r=>({date:normalizeDate(r[ix.date]),productCode:String(r[ix.code]).trim(),productName:String(r[ix.name]).trim(),salesQty:Number(r[ix.qty])}));if(!salesRowsToImport.length)throw new Error('No sales rows found.');$('fileInfo').textContent=`${file.name} · ${salesRowsToImport.length} sales rows ready to import.`;$('importSales').disabled=false}catch(err){$('fileInfo').textContent=err.message;status('salesStatus',err.message,'err')}});
-  $('importSales').onclick=async()=>{try{$('importSales').disabled=true;await postData({action:'importSales',rows:salesRowsToImport});status('salesStatus','Sales data submitted. Checking the database…','warn');let data=null;for(let i=0;i<6;i++){await new Promise(r=>setTimeout(r,1800));data=await jsonp({action:'bootstrap'});if(data.ok&&data.salesRows>=salesRowsToImport.length)break}if(data&&data.ok)status('salesStatus',`Import request sent. Database currently contains ${data.salesRows} sales rows. Check the Sales Data tab in Google Sheets.`, 'ok');else status('salesStatus','Import was sent but could not be verified. Check Google Sheets before importing again.','warn')}catch(e){status('salesStatus',e.message,'err')}finally{$('importSales').disabled=false}};
-  async function loadHistory(){try{const data=await jsonp({action:'bootstrap'});if(!data.ok)throw new Error(data.error);$('historyList').innerHTML='';if(!data.recentOrders.length){$('historyList').innerHTML='<p class="hint">No orders saved yet.</p>';return}data.recentOrders.forEach(o=>{const el=document.createElement('div');el.className='order';const title=document.createElement('strong');title.textContent=`${o.productName} · ${o.qty} pcs`;const detail=document.createElement('small');detail.textContent=`${o.orderDate} · ${o.cycle} cycle · Stock ${o.stock} · ${o.dailySales}/day · Arrival ${o.arrivalDate}`;el.append(title,detail);$('historyList').appendChild(el)})}catch(e){status('historyStatus',e.message,'err')}}
-  $('refreshHistory').onclick=loadHistory;
-  $('orderDate').value=todayISO();updateDates();
+
+  const isConfigured = () =>
+    API_URL.startsWith('https://script.google.com/macros/s/') &&
+    API_URL.endsWith('/exec');
+
+  const todayISO = () => {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+      .toISOString().slice(0, 10);
+  };
+
+  function addDays(iso, n) {
+    const d = new Date(iso + 'T12:00:00');
+    d.setDate(d.getDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function updateDates() {
+    const d = $('orderDate').value || todayISO();
+    $('arrival').value = addDays(d, 2);
+    $('nextArrival').value = addDays(d, 5);
+    calculate();
+  }
+
+  function currentDaily() {
+    return salesMode === 'manual'
+      ? Number($('manualSales').value || 0)
+      : Number(loadedAverage || 0);
+  }
+
+  function getSafetyStock(daily) {
+    const mode = $('safetyStockMode').value;
+
+    if (mode === '1day') {
+      return Math.ceil(daily);
+    }
+
+    if (mode === 'halfday') {
+      return Math.ceil(daily * 0.5);
+    }
+
+    return Math.max(0, Math.ceil(Number($('manualSafetyStock').value || 0)));
+  }
+
+  function calculate() {
+    const stock = Math.max(0, Number($('stock').value || 0));
+    const daily = Math.max(0, currentDaily());
+    const days = $('cycle').value === 'monday' ? 6 : 7;
+
+    const safetyStock = getSafetyStock(daily);
+    const baseTarget = Math.ceil(daily * days);
+    const target = baseTarget + safetyStock;
+    const qty = Math.max(0, target - stock);
+
+    $('coverage').textContent = days;
+    $('target').textContent = target;
+    $('stockMetric').textContent = stock;
+    $('dailyMetric').textContent = daily;
+    $('safetyMetric').textContent = safetyStock;
+    $('recommended').textContent = qty;
+
+    $('formula').textContent =
+      `(${daily} × ${days} days) + ${safetyStock} safety stock − ${stock} current stock = ${qty} pcs`;
+
+    return {
+      stock,
+      daily,
+      days,
+      baseTarget,
+      safetyStock,
+      target,
+      qty
+    };
+  }
+
+  function status(id, msg, type) {
+    const el = $(id);
+    el.textContent = msg;
+    el.className = 'status show ' + type;
+  }
+
+  function jsonp(params) {
+    return new Promise((resolve, reject) => {
+      if (!isConfigured()) {
+        return reject(new Error('Backend URL has not been added yet.'));
+      }
+
+      const cb = 'xmartCb' + Date.now() + Math.floor(Math.random() * 1000);
+      const script = document.createElement('script');
+
+      const timer = setTimeout(() => {
+        cleanup();
+        reject(new Error('The server did not respond. Check your Apps Script deployment URL and access settings.'));
+      }, 15000);
+
+      function cleanup() {
+        clearTimeout(timer);
+        delete window[cb];
+        script.remove();
+      }
+
+      window[cb] = data => {
+        cleanup();
+        resolve(data);
+      };
+
+      script.onerror = () => {
+        cleanup();
+        reject(new Error('Could not connect to Google Apps Script.'));
+      };
+
+      script.src = API_URL + '?' +
+        new URLSearchParams({...params, callback: cb}).toString();
+
+      document.body.appendChild(script);
+    });
+  }
+
+  async function postData(payload) {
+    if (!isConfigured()) {
+      throw new Error('Backend URL has not been added yet.');
+    }
+
+    await fetch(API_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload)
+    });
+  }
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b =>
+        b.classList.toggle('active', b === btn)
+      );
+
+      document.querySelectorAll('.panel').forEach(p =>
+        p.classList.toggle('hidden', p.id !== btn.dataset.tab)
+      );
+
+      if (btn.dataset.tab === 'history') loadHistory();
+    });
+  });
+
+  function setMode(mode) {
+    salesMode = mode;
+
+    $('manualMode').classList.toggle('active', mode === 'manual');
+    $('averageMode').classList.toggle('active', mode === 'average');
+
+    $('manualBox').classList.toggle('hidden', mode !== 'manual');
+    $('averageBox').classList.toggle('hidden', mode !== 'average');
+
+    calculate();
+  }
+
+  $('manualMode').onclick = () => setMode('manual');
+  $('averageMode').onclick = () => setMode('average');
+
+  $('safetyStockMode').addEventListener('change', () => {
+    $('manualSafetyBox').classList.toggle(
+      'hidden',
+      $('safetyStockMode').value !== 'manual'
+    );
+    calculate();
+  });
+
+  $('manualSafetyStock').addEventListener('input', calculate);
+
+  ['stock', 'manualSales', 'cycle', 'orderDate'].forEach(id => {
+    $(id).addEventListener('input', () => {
+      if (id === 'cycle' || id === 'orderDate') {
+        updateDates();
+      } else {
+        calculate();
+      }
+    });
+  });
+
+  $('loadAverage').onclick = async () => {
+    try {
+      const data = await jsonp({
+        action: 'average',
+        productCode: $('productCode').value.trim(),
+        days: $('averageDays').value
+      });
+
+      if (!data.ok) throw new Error(data.error);
+
+      if (!data.hasData) {
+        loadedAverage = null;
+        $('averageSales').value = 'No data';
+        $('averageHint').textContent =
+          'No sales rows found. Import an Excel report first.';
+        calculate();
+        return;
+      }
+
+      loadedAverage = data.average;
+      $('averageSales').value = data.average + ' pcs/day';
+
+      $('averageHint').textContent =
+        `${data.totalSales} pcs total ÷ ${data.recordedDays} recorded sales days.`;
+
+      calculate();
+
+    } catch (e) {
+      status('orderStatus', e.message, 'err');
+    }
+  };
+
+  $('saveOrder').onclick = async () => {
+    try {
+      const c = calculate();
+
+      if (!$('productCode').value.trim() ||
+          !$('productName').value.trim()) {
+        throw new Error('Enter a product code and product name.');
+      }
+
+      if (salesMode === 'average' && loadedAverage === null) {
+        throw new Error('Load a sales average first, or switch to Manual input.');
+      }
+
+      if (!Number.isInteger(c.stock)) {
+        throw new Error('Current stock must be a whole number.');
+      }
+
+      if (!Number.isFinite(c.daily) || c.daily < 0) {
+        throw new Error('Daily sales must be a valid non-negative number.');
+      }
+
+      if (!Number.isInteger(c.safetyStock) || c.safetyStock < 0) {
+        throw new Error('Safety stock must be a non-negative whole number.');
+      }
+
+      const orderId = 'XM-' + Date.now();
+
+      const payload = {
+        action: 'saveOrder',
+        orderId,
+        orderDate: $('orderDate').value,
+        productCode: $('productCode').value.trim(),
+        productName: $('productName').value.trim(),
+        cycle: $('cycle').value,
+        currentStock: c.stock,
+        dailySales: c.daily,
+        salesMode,
+        coverageDays: c.days,
+        safetyStockMode: $('safetyStockMode').value,
+        manualSafetyStock: Number($('manualSafetyStock').value || 0),
+        targetStock: c.target,
+        recommendedQty: c.qty,
+        arrivalDate: $('arrival').value,
+        nextArrivalDate: $('nextArrival').value,
+        notes: $('notes').value
+      };
+
+      $('saveOrder').disabled = true;
+
+      await postData(payload);
+
+      status(
+        'orderStatus',
+        'Order submitted. Checking Google Sheets for confirmation…',
+        'warn'
+      );
+
+      let found = false;
+
+      for (let i = 0; i < 6; i++) {
+        await new Promise(r => setTimeout(r, 1800));
+
+        const check = await jsonp({
+          action: 'findOrder',
+          orderId
+        });
+
+        if (check.found) {
+          found = true;
+          break;
+        }
+      }
+
+      if (found) {
+        status(
+          'orderStatus',
+          `Saved successfully. Order ${orderId}: ${c.qty} pcs. Safety stock: ${c.safetyStock} pcs.`,
+          'ok'
+        );
+      } else {
+        status(
+          'orderStatus',
+          'The submission was sent, but confirmation was not received yet. Please refresh Order History before submitting again to avoid duplicates.',
+          'warn'
+        );
+      }
+
+    } catch (e) {
+      status('orderStatus', e.message, 'err');
+    } finally {
+      $('saveOrder').disabled = false;
+    }
+  };
+
+  function normalizeDate(v) {
+    if (v instanceof Date) {
+      return v.toISOString().slice(0, 10);
+    }
+
+    if (typeof v === 'number' && window.XLSX) {
+      const p = XLSX.SSF.parse_date_code(v);
+
+      if (p) {
+        return `${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`;
+      }
+    }
+
+    const d = new Date(v);
+
+    if (!isNaN(d.getTime())) {
+      return d.toISOString().slice(0, 10);
+    }
+
+    return String(v || '').trim();
+  }
+
+  function headerKey(s) {
+    return String(s || '').trim().toLowerCase().replace(/[ _-]/g, '');
+  }
+
+  $('salesFile').addEventListener('change', async e => {
+    salesRowsToImport = [];
+
+    const file = e.target.files[0];
+    $('importSales').disabled = true;
+
+    if (!file) {
+      $('fileInfo').textContent = 'No file selected.';
+      return;
+    }
+
+    try {
+      const data = await file.arrayBuffer();
+      const wb = XLSX.read(data, {type: 'array', cellDates: true});
+
+      const rows = XLSX.utils.sheet_to_json(
+        wb.Sheets[wb.SheetNames[0]],
+        {header: 1, defval: ''}
+      );
+
+      if (rows.length < 2) {
+        throw new Error('The file needs a heading row and at least one sales row.');
+      }
+
+      const headers = rows[0].map(headerKey);
+      const find = names => headers.findIndex(h => names.includes(h));
+
+      const ix = {
+        date: find(['date', 'salesdate', 'transactiondate']),
+        code: find(['productcode', 'code', 'itemcode', 'barcode', 'sku']),
+        name: find(['productname', 'name', 'itemname', 'description']),
+        qty: find(['salesqty', 'qty', 'quantity', 'salesquantity', 'soldqty'])
+      };
+
+      if (Object.values(ix).some(i => i < 0)) {
+        throw new Error('Missing columns. Required headings: Date, Product Code, Product Name, Sales Qty.');
+      }
+
+      salesRowsToImport = rows.slice(1)
+        .filter(r => r.some(v => v !== '' && v !== null))
+        .map(r => ({
+          date: normalizeDate(r[ix.date]),
+          productCode: String(r[ix.code]).trim(),
+          productName: String(r[ix.name]).trim(),
+          salesQty: Number(r[ix.qty])
+        }));
+
+      if (!salesRowsToImport.length) {
+        throw new Error('No sales rows found.');
+      }
+
+      $('fileInfo').textContent =
+        `${file.name} · ${salesRowsToImport.length} sales rows ready to import.`;
+
+      $('importSales').disabled = false;
+
+    } catch (err) {
+      $('fileInfo').textContent = err.message;
+      status('salesStatus', err.message, 'err');
+    }
+  });
+
+  $('importSales').onclick = async () => {
+    try {
+      $('importSales').disabled = true;
+
+      await postData({
+        action: 'importSales',
+        rows: salesRowsToImport
+      });
+
+      status(
+        'salesStatus',
+        'Sales data submitted. Checking the database…',
+        'warn'
+      );
+
+      let data = null;
+
+      for (let i = 0; i < 6; i++) {
+        await new Promise(r => setTimeout(r, 1800));
+
+        data = await jsonp({action: 'bootstrap'});
+
+        if (data.ok && data.salesRows >= salesRowsToImport.length) {
+          break;
+        }
+      }
+
+      if (data && data.ok) {
+        status(
+          'salesStatus',
+          `Import request sent. Database currently contains ${data.salesRows} sales rows. Check the Sales Data tab in Google Sheets.`,
+          'ok'
+        );
+      } else {
+        status(
+          'salesStatus',
+          'Import was sent but could not be verified. Check Google Sheets before importing again.',
+          'warn'
+        );
+      }
+
+    } catch (e) {
+      status('salesStatus', e.message, 'err');
+    } finally {
+      $('importSales').disabled = false;
+    }
+  };
+
+  async function loadHistory() {
+    try {
+      const data = await jsonp({action: 'bootstrap'});
+
+      if (!data.ok) throw new Error(data.error);
+
+      $('historyList').innerHTML = '';
+
+      if (!data.recentOrders.length) {
+        $('historyList').innerHTML =
+          '<p class="hint">No orders saved yet.</p>';
+        return;
+      }
+
+      data.recentOrders.forEach(o => {
+        const el = document.createElement('div');
+        el.className = 'order';
+
+        const title = document.createElement('strong');
+        title.textContent = `${o.productName} · ${o.qty} pcs`;
+
+        const detail = document.createElement('small');
+        detail.textContent =
+          `${o.orderDate} · ${o.cycle} cycle · Stock ${o.stock} · ${o.dailySales}/day · Safety stock ${o.safetyStockQty ?? '—'} pcs · Arrival ${o.arrivalDate}`;
+
+        el.append(title, detail);
+        $('historyList').appendChild(el);
+      });
+
+    } catch (e) {
+      status('historyStatus', e.message, 'err');
+    }
+  }
+
+  $('refreshHistory').onclick = loadHistory;
+
+  $('orderDate').value = todayISO();
+  updateDates();
 </script>
 </body>
 </html>
