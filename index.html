@@ -1,980 +1,474 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#5b3aa6">
-  <title>X MART Bread Order Calculator</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b3aa6">
+<title>X MART · Bread Order Calculator</title>
+<style>
+  :root{
+    --purple:#5b3aa6; --purple-dark:#452b86; --purple-soft:#f3effb; --purple-line:#e4dcf4;
+    --ink:#23202f; --muted:#767386; --line:#ebe8f1; --bg:#f6f5f9;
+    --green:#16794a; --green-soft:#e9f6ef; --red:#b9343f; --red-soft:#fdeff0; --amber:#8a5a0c; --amber-soft:#fff5e2;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-variant-numeric:tabular-nums}
+  .shell{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
 
-  <style>
-    :root {
-      --purple:#5b3aa6;
-      --purple-dark:#452b86;
-      --ink:#252238;
-      --muted:#777487;
-      --line:#e9e6f0;
-      --bg:#f7f6fa;
-      --green:#198754;
-      --red:#c0394a;
-      --amber:#a86a12;
-    }
+  /* header */
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .mark{width:40px;height:40px;border-radius:12px;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}
+  .top h1{margin:0;font-size:17px;letter-spacing:.01em}
+  .top p{margin:0;color:var(--muted);font-size:12px}
 
-    * { box-sizing:border-box; }
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .card + .card{margin-top:12px}
 
-    body {
-      margin:0;
-      background:var(--bg);
-      color:var(--ink);
-      font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    }
+  .step{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+  .num{width:22px;height:22px;border-radius:50%;background:var(--purple-soft);color:var(--purple);font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
+  .step h2{font-size:14px;margin:0}
 
-    .shell {
-      max-width:1080px;
-      margin:0 auto;
-      padding:24px 18px 48px;
-    }
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  label{display:block;font-size:12px;font-weight:650;color:#545066;margin-bottom:5px}
+  input,select{width:100%;border:1px solid #ddd8e8;border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);font:inherit;outline:none}
+  input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #5b3aa618}
+  input[readonly]{background:#faf9fc;color:var(--muted)}
+  .day{font-size:11.5px;color:var(--muted);margin-top:4px;min-height:17px}
+  .day b{color:var(--purple);font-weight:700}
+  .hint{font-size:12px;color:var(--muted);margin:10px 0 0}
 
-    .top {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:16px;
-      margin-bottom:22px;
-    }
+  .seg{display:flex;gap:4px;background:#f1eef7;padding:3px;border-radius:11px;margin-bottom:12px}
+  .seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;color:var(--muted);font:inherit;font-weight:650;cursor:pointer}
+  .seg button.on{background:#fff;color:var(--purple);box-shadow:0 1px 4px #2113441a}
 
-    .brand {
-      display:flex;
-      align-items:center;
-      gap:12px;
-    }
+  .status{font-size:12px;border-radius:9px;padding:8px 11px;margin-top:10px}
+  .status.ok{background:var(--green-soft);color:var(--green)}
+  .status.err{background:var(--red-soft);color:var(--red)}
+  .status.warn{background:var(--amber-soft);color:var(--amber)}
+  .status.info{background:var(--purple-soft);color:var(--purple-dark)}
+  .hidden{display:none!important}
 
-    .mark {
-      width:44px;
-      height:44px;
-      border-radius:14px;
-      background:var(--purple);
-      color:white;
-      display:grid;
-      place-items:center;
-      font-weight:900;
-      font-size:22px;
-    }
+  /* result */
+  .result{position:sticky;top:16px}
+  .order{background:linear-gradient(135deg,#5b3aa6,#7657bd);color:#fff;border-radius:var(--r);padding:18px 18px 16px}
+  .order small{display:block;font-size:11px;letter-spacing:.08em;font-weight:700;opacity:.85}
+  .order .big{font-size:46px;font-weight:850;line-height:1.1;margin:4px 0 2px}
+  .order .big span{font-size:16px;font-weight:600;opacity:.85;margin-left:4px}
+  .order p{margin:0;font-size:12px;opacity:.9}
+  .order.zero{background:linear-gradient(135deg,#1d7a4f,#2c9464)}
 
-    .brand h1 {
-      font-size:18px;
-      margin:0;
-      letter-spacing:.02em;
-    }
+  table{width:100%;border-collapse:collapse;margin-top:4px}
+  td{padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+  td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:10px}
+  td .sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  tr.minus td:last-child{color:var(--red)}
+  tr.total td{border-bottom:0;border-top:2px solid var(--ink);font-weight:800;padding-top:9px}
+  tr.total td:last-child{color:var(--green);font-size:15px}
+  .card h3{font-size:13px;margin:0 0 4px}
 
-    .brand p {
-      margin:2px 0 0;
-      color:var(--muted);
-      font-size:11px;
-      letter-spacing:.12em;
-    }
+  .btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+  .btn.ghost{background:var(--purple-soft);color:var(--purple)}
+  .btn.ghost:hover{background:#e9e2f8}
+  .foot{font-size:11px;color:var(--muted);text-align:center;margin-top:20px}
 
-    .pill {
-      font-size:11px;
-      font-weight:700;
-      color:var(--purple);
-      background:#eee8fb;
-      padding:6px 10px;
-      border-radius:99px;
-      white-space:nowrap;
-    }
-
-    .hero {
-      background:linear-gradient(120deg,#5b3aa6,#795bc0);
-      color:white;
-      border-radius:22px;
-      padding:26px;
-      margin-bottom:18px;
-      box-shadow:0 12px 30px #5b3aa61c;
-    }
-
-    .hero h2 {
-      font-size:26px;
-      margin:0 0 5px;
-    }
-
-    .hero p {
-      margin:0;
-      color:#eee8ff;
-    }
-
-    .layout {
-      display:grid;
-      grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);
-      gap:18px;
-    }
-
-    .card {
-      background:white;
-      border:1px solid var(--line);
-      border-radius:18px;
-      padding:20px;
-      box-shadow:0 5px 18px #25164d08;
-    }
-
-    .card h3 {
-      font-size:16px;
-      margin:0 0 4px;
-    }
-
-    .sub {
-      color:var(--muted);
-      font-size:12px;
-      margin:0 0 18px;
-    }
-
-    .field { margin:14px 0; }
-
-    .field label {
-      display:block;
-      font-size:12px;
-      font-weight:750;
-      color:#59566a;
-      margin-bottom:6px;
-    }
-
-    .field input,
-    .field select {
-      width:100%;
-      border:1px solid #ded9e9;
-      border-radius:10px;
-      padding:11px 12px;
-      background:#fff;
-      color:var(--ink);
-      font:inherit;
-      outline:none;
-    }
-
-    .field input:focus,
-    .field select:focus {
-      border-color:var(--purple);
-      box-shadow:0 0 0 3px #5b3aa615;
-    }
-
-    .two {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:12px;
-    }
-
-    .switch {
-      display:flex;
-      gap:6px;
-      background:#f2eff8;
-      padding:4px;
-      border-radius:12px;
-    }
-
-    .switch button {
-      flex:1;
-      border:0;
-      background:transparent;
-      padding:9px;
-      border-radius:9px;
-      color:var(--muted);
-      font-weight:700;
-      cursor:pointer;
-    }
-
-    .switch button.active {
-      background:white;
-      color:var(--purple);
-      box-shadow:0 2px 8px #21134410;
-    }
-
-    .hint {
-      font-size:11px;
-      color:var(--muted);
-      margin-top:5px;
-    }
-
-    .calc {
-      background:#f6f3fc;
-      border:1px solid #e9e1f7;
-      border-radius:15px;
-      padding:17px;
-      margin-top:16px;
-    }
-
-    .metrics {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:12px;
-    }
-
-    .metric small {
-      display:block;
-      color:var(--muted);
-      font-size:11px;
-    }
-
-    .metric strong {
-      display:block;
-      font-size:25px;
-      margin-top:3px;
-      overflow-wrap:anywhere;
-    }
-
-    .result {
-      border-top:1px solid #e5ddf2;
-      margin-top:15px;
-      padding-top:14px;
-    }
-
-    .result small {
-      color:var(--muted);
-      font-weight:750;
-      font-size:11px;
-      letter-spacing:.06em;
-    }
-
-    .qty {
-      font-size:36px;
-      font-weight:850;
-      color:var(--green);
-      line-height:1.2;
-    }
-
-    .hidden { display:none!important; }
-
-    .foot {
-      font-size:11px;
-      color:var(--muted);
-      text-align:center;
-      margin-top:22px;
-    }
-
-    .note {
-      background:#fff7e9;
-      border:1px solid #f3e1bd;
-      color:#765012;
-      padding:12px;
-      border-radius:12px;
-      font-size:12px;
-      margin-top:14px;
-    }
-
-    .status {
-      padding:11px 13px;
-      border-radius:10px;
-      font-size:12px;
-      margin-top:12px;
-      display:none;
-    }
-
-    .status.show { display:block; }
-    .status.ok { background:#eaf7ef;color:#17683d; }
-    .status.err { background:#fff0f1;color:#a52b3a; }
-    .status.warn { background:#fff6e7;color:#89550c; }
-
-    .btn {
-      border:0;
-      border-radius:11px;
-      padding:12px 16px;
-      font:inherit;
-      font-weight:750;
-      cursor:pointer;
-    }
-
-    .primary {
-      background:var(--purple);
-      color:white;
-    }
-
-    .primary:hover { background:var(--purple-dark); }
-
-    .secondary {
-      background:#f0edf6;
-      color:var(--purple);
-    }
-
-    .full {
-      width:100%;
-      margin-top:12px;
-    }
-
-    @media(max-width:760px) {
-      .layout { grid-template-columns:1fr; }
-      .hero { padding:21px; }
-      .hero h2 { font-size:22px; }
-      .shell { padding:16px 12px 34px; }
-      .card { padding:16px; }
-      .top { align-items:flex-start; }
-      .two { gap:8px; }
-    }
-  </style>
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr}
+    .result{position:static}
+    .grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:460px){
+    .grid,.grid.g2{grid-template-columns:1fr}
+  }
+</style>
 </head>
-
 <body>
 <div class="shell">
 
   <header class="top">
-    <div class="brand">
-      <div class="mark">X</div>
-      <div>
-        <h1>X MART</h1>
-        <p>BREAD ORDER CALCULATOR</p>
-      </div>
+    <div class="mark">X</div>
+    <div>
+      <h1>X MART · Bread Order Calculator</h1>
+      <p>Nothing is submitted or saved — this only calculates.</p>
     </div>
-    <span class="pill">STORE CALCULATOR</span>
   </header>
 
-  <section class="hero">
-    <h2>Bread Order Calculator</h2>
-    <p>Check your stock, account for incoming orders, and calculate how much bread to order.</p>
-  </section>
-
   <div class="layout">
-
-    <main class="card">
-      <h3>Calculate recommended order quantity</h3>
-      <p class="sub">Enter your branch's figures. Nothing is submitted or saved as an order.</p>
-
-      <div class="field">
-        <label for="branch">Select your branch</label>
-        <select id="branch">
-          <option value="MF">MF</option>
-          <option value="DW">DW</option>
-          <option value="TN01">TN01</option>
-          <option value="FN">FN</option>
-          <option value="DT">DT</option>
-        </select>
-        <p class="hint">Sales data loads automatically from your branch's Google Sheet.</p>
-      </div>
-
-      <div class="field">
-        <label for="orderDate">Order date</label>
-        <input id="orderDate" type="date">
-      </div>
-
-      <div class="two">
-        <div class="field">
-          <label for="arrival">Expected arrival date</label>
-          <input id="arrival" type="date">
-        </div>
-        <div class="field">
-          <label for="nextArrival">Next arrival date</label>
-          <input id="nextArrival" type="date">
-        </div>
-      </div>
-
-      <p class="hint" id="dateHint">
-        The calculator counts two periods: order date to expected arrival, then expected arrival to next arrival.
-      </p>
-
-      <div class="two">
-        <div class="field">
-          <label for="stock">Current stock (pcs)</label>
-          <input id="stock" type="number" min="0" step="1" value="60">
-        </div>
-        <div class="field">
-          <label for="onTheWay">Orders on the way (pcs)</label>
-          <input id="onTheWay" type="number" min="0" step="1" value="0">
-          <p class="hint">Enter bread already ordered but not yet received.</p>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Daily sales method</label>
-        <div class="switch">
-          <button type="button" id="manualMode" class="active">Manual input</button>
-          <button type="button" id="averageMode">Google Sheets average</button>
-        </div>
-      </div>
-
-      <div id="manualBox" class="field">
-        <label for="manualSales">Average daily bread sales (pcs/day)</label>
-        <input id="manualSales" type="number" min="0" step="0.1" value="18">
-      </div>
-
-      <div id="averageBox" class="field hidden">
-        <div class="two">
+    <!-- INPUTS -->
+    <main>
+      <section class="card">
+        <div class="step"><span class="num">1</span><h2>Branch &amp; dates</h2></div>
+        <div class="grid">
           <div>
-            <label for="averageDays">Sales period</label>
-            <select id="averageDays">
-              <option value="7">Last 7 days</option>
-              <option value="14">Last 14 days</option>
-              <option value="30">Last 30 days</option>
+            <label for="branch">Branch</label>
+            <select id="branch"></select>
+          </div>
+          <div></div><div></div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div>
+            <label for="orderDate">Order date</label>
+            <input id="orderDate" type="date">
+            <div class="day" id="orderDay"></div>
+          </div>
+          <div>
+            <label for="arrival">Arrival date</label>
+            <input id="arrival" type="date">
+            <div class="day" id="arrivalDay"></div>
+          </div>
+          <div>
+            <label for="nextArrival">Next arrival date</label>
+            <input id="nextArrival" type="date">
+            <div class="day" id="nextDay"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step"><span class="num">2</span><h2>Stock</h2></div>
+        <div class="grid g2">
+          <div>
+            <label for="stock">Current stock (pcs)</label>
+            <input id="stock" type="number" min="0" step="1" inputmode="numeric" value="60">
+          </div>
+          <div>
+            <label for="onTheWay">Already ordered, not received (pcs)</label>
+            <input id="onTheWay" type="number" min="0" step="1" inputmode="numeric" value="0">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step"><span class="num">3</span><h2>Daily sales</h2></div>
+        <div class="seg" role="tablist">
+          <button type="button" id="modeSheet" class="on">From Google Sheet</button>
+          <button type="button" id="modeManual">Type manually</button>
+        </div>
+
+        <div id="sheetBox">
+          <div class="grid g2">
+            <div>
+              <label for="avgDays">Average of</label>
+              <select id="avgDays">
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+              </select>
+            </div>
+            <div>
+              <label for="avgOut">Average (pcs/day)</label>
+              <input id="avgOut" readonly value="—">
+            </div>
+          </div>
+          <div class="status info" id="sheetStatus">Loading sales…</div>
+        </div>
+
+        <div id="manualBox" class="hidden">
+          <label for="manualSales">Average daily sales (pcs/day)</label>
+          <input id="manualSales" type="number" min="0" step="1" inputmode="numeric" value="18">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step"><span class="num">4</span><h2>Safety stock</h2></div>
+        <div class="grid g2">
+          <div>
+            <label for="safetyMode">Rule</label>
+            <select id="safetyMode">
+              <option value="auto">Auto — Sunday 0.5 day, other days 1 day</option>
+              <option value="1">Always 1 day</option>
+              <option value="0.5">Always 0.5 day</option>
+              <option value="manual">Manual (pcs)</option>
             </select>
           </div>
-          <div>
-            <label for="averageSales">Sales average</label>
-            <input id="averageSales" value="—" readonly>
+          <div id="manualSafetyBox" class="hidden">
+            <label for="manualSafety">Safety stock (pcs)</label>
+            <input id="manualSafety" type="number" min="0" step="1" inputmode="numeric" value="0">
           </div>
         </div>
-
-        <p class="hint" id="averageHint">Select a branch to load its sales data.</p>
-
-        <button class="btn secondary" id="loadAverage" type="button">
-          Calculate sales average
-        </button>
-      </div>
-
-      <div class="field">
-        <label for="safetyStockMode">Safety stock</label>
-        <select id="safetyStockMode">
-          <option value="1day">1 day of sales</option>
-          <option value="halfday">0.5 day of sales</option>
-          <option value="manual">Manual input</option>
-        </select>
-        <p class="hint">Extra stock to protect against unexpected demand.</p>
-      </div>
-
-      <div id="manualSafetyBox" class="field hidden">
-        <label for="manualSafetyStock">Manual safety stock (pcs)</label>
-        <input id="manualSafetyStock" type="number" min="0" step="1" value="0">
-      </div>
-
-      <div class="calc">
-        <div class="metrics">
-
-          <div class="metric">
-            <small>Days until expected arrival</small>
-            <strong id="preArrivalDays">—</strong>
-          </div>
-
-          <div class="metric">
-            <small>Expected arrival → next arrival</small>
-            <strong id="coverage">—</strong>
-          </div>
-
-          <div class="metric">
-            <small>Daily sales</small>
-            <strong id="dailyMetric">18</strong>
-          </div>
-
-          <div class="metric">
-            <small>Current stock</small>
-            <strong id="stockMetric">60</strong>
-          </div>
-
-          <div class="metric">
-            <small>Orders on the way</small>
-            <strong id="onWayMetric">0</strong>
-          </div>
-
-          <div class="metric">
-            <small>Safety stock</small>
-            <strong id="safetyMetric">18</strong>
-          </div>
-
-          <div class="metric">
-            <small>Target stock</small>
-            <strong id="target">—</strong>
-          </div>
-
-          <div class="metric">
-            <small>Projected stock at expected arrival</small>
-            <strong id="availableMetric">—</strong>
-          </div>
-
-        </div>
-
-        <div class="result">
-          <small>RECOMMENDED ORDER QUANTITY</small>
-          <div>
-            <span class="qty" id="recommended">—</span>
-            <b>PCS</b>
-          </div>
-          <p class="hint" id="formula">Choose valid arrival dates to calculate.</p>
-        </div>
-      </div>
-
-      <div id="calcStatus" class="status"></div>
-
-      <div class="note">
-        <b>Calculation rule:</b><br>
-        1. Estimate stock at expected arrival = current stock − sales before arrival + orders arriving before expected arrival.<br>
-        2. Target stock = (daily sales × days from expected arrival to next arrival) + safety stock.<br>
-        3. Recommended order quantity = target stock − estimated stock at expected arrival (minimum 0).
-      </div>
+        <p class="hint" id="safetyHint"></p>
+      </section>
     </main>
 
-    <aside class="card">
-      <h3>How to use</h3>
-      <p class="sub">Use this calculator whenever your branch prepares a bread order.</p>
-
-      <div class="note" style="margin-top:0">
-        <b>1. Select your branch</b><br>
-        Choose your branch. Its sales data will load automatically from Google Sheets.
+    <!-- RESULT -->
+    <aside class="result">
+      <div class="order" id="orderBox">
+        <small>ORDER THIS AMOUNT</small>
+        <div class="big" id="orderQty">—<span>pcs</span></div>
+        <p id="orderNote">Fill in the form to calculate.</p>
       </div>
 
-      <div class="note">
-        <b>2. Select your dates</b><br>
-        Choose the order date, expected arrival date, and next arrival date. The calculator counts order date through the day before expected arrival, then expected arrival through the day before next arrival.
+      <div class="card" style="margin-top:12px">
+        <h3>How it's calculated</h3>
+        <table id="breakdown"></table>
+        <div class="status err hidden" id="formError"></div>
       </div>
 
-      <div class="note">
-        <b>3. Enter stock</b><br>
-        Enter current bread stock and quantities already on the way that are expected to arrive before the selected expected arrival date.
+      <div class="card">
+        <button class="btn ghost" id="copyBtn" type="button">Copy summary</button>
       </div>
-
-      <div class="note">
-        <b>4. Enter daily sales</b><br>
-        Use manual input or calculate the average from your branch's Google Sheets sales data.
-      </div>
-
-      <div class="note">
-        <b>5. Set safety stock</b><br>
-        Choose one day, half a day, or enter a quantity manually.
-      </div>
-
-      <div class="note">
-        <b>6. Check the result</b><br>
-        The calculator estimates stock remaining when the selected arrival arrives, then calculates how much is needed until the next arrival.
-      </div>
-
-      <p class="hint">
-        This calculator does not submit, store, or share branch order details.
-      </p>
     </aside>
-
   </div>
 
-  <section class="card" style="margin-top:18px" id="salesData">
-    <h3>Branch Sales Data · Google Sheets</h3>
-    <p class="sub">Sales data is loaded automatically from the selected branch's sales sheet.</p>
-
-    <div id="salesInfo" class="hint">
-      Waiting to load branch sales data...
-    </div>
-
-    <div id="salesStatus" class="status"></div>
-
-    <div class="note">
-      <b>Sales data source:</b><br>
-      MF, DW, TN01, FN and DT each have their own sales tab in the shared Google Sheet. Only recorded sales dates are included when calculating the average.
-    </div>
-  </section>
-
-  <p class="foot">X MART Bread Order Calculator · For branch use</p>
-
+  <p class="foot">All quantities are rounded to whole pieces. Safety stock is always rounded up.</p>
 </div>
 
 <script>
-  // Google Apps Script connection
-  const APPS_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycby-yLOfe-NQjYPgpaeMcH4XE6tY4BlNIg-uXPAS0H3vGzcG7FSsSWpodHz2GkMoYtHDdA/exec";
+/* ===== SETTINGS ===== */
+const SHEET_ID = "1JibzVz1P7H-i7FXRx0WZfJeM7WzEWnuLiuTFwxgUOBE";
+const BRANCHES = [               // code : tab name in the Google Sheet
+  ["MF",   "MF Sales"],
+  ["DW",   "DW Sales"],
+  ["TN01", "TN01 Sales"],
+  ["FN",   "FN Sales"],
+  ["DT",   "DT Sales"],
+];
+const SUNDAY_SAFETY_DAYS = 0.5;
+const NORMAL_SAFETY_DAYS = 1;
 
-  let salesRows = [];
-  let salesMode = "manual";
-  let loadedAverage = null;
-  let salesLoadRequest = 0;
+/* ===== helpers ===== */
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const num = v => { const n = parseFloat(v); return isFinite(n) && n >= 0 ? n : 0; };
+const toISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fromISO = s => { if(!s) return null; const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const daysBetween = (a,b) => Math.round((b - a) / DAY);
+const fmtDate = d => d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const r1 = n => Math.round(n*10)/10;
+const pcs = n => `${Math.round(n).toLocaleString("en-US")} pcs`;
 
-  const $ = id => document.getElementById(id);
+let mode = "sheet";
+let salesCache = {};      // branch -> Map(dateISO -> qty)
 
-  function localISO(date = new Date()) {
-    return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
-      .toISOString().slice(0, 10);
+/* ===== setup ===== */
+BRANCHES.forEach(([code]) => $("branch").add(new Option(code, code)));
+try { const saved = localStorage.getItem("xmart-branch"); if (saved) $("branch").value = saved; } catch(e){}
+
+const today = new Date(); today.setHours(0,0,0,0);
+$("orderDate").value   = toISO(today);
+$("arrival").value     = toISO(addDays(today,1));
+$("nextArrival").value = toISO(addDays(today,2));
+
+/* ===== Google Sheet loading ===== */
+function parseCellDate(cell){
+  if (!cell || cell.v == null) return null;
+  const v = cell.v;
+  if (typeof v === "string") {
+    let m = v.match(/^Date\((\d+),(\d+),(\d+)/);
+    if (m) return new Date(+m[1], +m[2], +m[3]);
+    m = v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+    if (m) return new Date(+m[1], +m[2]-1, +m[3]);
+    m = v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+    if (m) { let a=+m[1], b=+m[2]; return a > 12 ? new Date(+m[3], b-1, a) : new Date(+m[3], a-1, b); }
   }
+  return null;
+}
 
-  function parseISO(value) {
-    if (!value) return null;
+async function loadBranch(code){
+  if (salesCache[code]) return salesCache[code];
+  const tab = BRANCHES.find(b => b[0] === code)[1];
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(tab)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Could not open the sheet (HTTP " + res.status + ").");
+  const text = await res.text();
+  const json = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+  if (json.status === "error") throw new Error(json.errors?.[0]?.detailed_message || "Sheet tab not found: " + tab);
 
-    const parts = value.split("-").map(Number);
+  const cols = json.table.cols.map(c => (c.label || "").toLowerCase());
+  let dIdx = cols.findIndex(l => /date|tanggal|日期/.test(l));
+  let qIdx = cols.findIndex(l => /qty|sales|jumlah|數量|销量|銷量/.test(l));
+  if (dIdx < 0) dIdx = 0;
+  if (qIdx < 0 || qIdx === dIdx) qIdx = dIdx === 0 ? 1 : 0;
 
-    if (parts.length !== 3 || parts.some(n => !n)) return null;
-
-    return new Date(parts[0], parts[1] - 1, parts[2], 12);
+  const map = new Map();
+  for (const row of json.table.rows) {
+    const c = row.c || [];
+    const d = parseCellDate(c[dIdx]);
+    const q = c[qIdx] && c[qIdx].v != null ? parseFloat(c[qIdx].v) : NaN;
+    if (!d || !isFinite(q)) continue;
+    const k = toISO(d);
+    map.set(k, (map.get(k) || 0) + q);   // same date twice → added together
   }
-
-  function dayDifference(start, end) {
-    const a = parseISO(start);
-    const b = parseISO(end);
-
-    if (!a || !b) return null;
-
-    return Math.round((b - a) / 86400000);
-  }
-
-  function currentDaily() {
-    return salesMode === "manual"
-      ? Number($("manualSales").value || 0)
-      : Number(loadedAverage ?? 0);
-  }
-
-  function getSafetyStock(daily) {
-    const mode = $("safetyStockMode").value;
-
-    if (mode === "1day") return Math.ceil(daily);
-    if (mode === "halfday") return Math.ceil(daily * 0.5);
-
-    return Math.max(
-      0,
-      Math.ceil(Number($("manualSafetyStock").value || 0))
-    );
-  }
-
-  function calculate() {
-    const stock = Math.max(0, Number($("stock").value || 0));
-    const onWay = Math.max(0, Number($("onTheWay").value || 0));
-    const daily = Math.max(0, currentDaily());
-
-    const daysBeforeArrival = dayDifference(
-      $("orderDate").value,
-      $("arrival").value
-    );
-
-    const coverageDays = dayDifference(
-      $("arrival").value,
-      $("nextArrival").value
-    );
-
-    const safety = getSafetyStock(daily);
-
-    const validDates =
-      daysBeforeArrival !== null &&
-      daysBeforeArrival >= 0 &&
-      coverageDays !== null &&
-      coverageDays > 0;
-
-    const salesBeforeArrival = validDates
-      ? Math.ceil(daily * daysBeforeArrival)
-      : null;
-
-    const projectedStock = validDates
-      ? stock - salesBeforeArrival + onWay
-      : null;
-
-    const baseTarget = validDates
-      ? Math.ceil(daily * coverageDays)
-      : null;
-
-    const target = validDates
-      ? baseTarget + safety
-      : null;
-
-    const qty = validDates
-      ? Math.max(0, target - projectedStock)
-      : null;
-
-    $("preArrivalDays").textContent =
-      validDates ? daysBeforeArrival : "—";
-
-    $("coverage").textContent =
-      validDates ? coverageDays : "—";
-
-    $("dailyMetric").textContent = daily;
-    $("stockMetric").textContent = stock;
-    $("onWayMetric").textContent = onWay;
-    $("safetyMetric").textContent = safety;
-
-    $("target").textContent =
-      target === null ? "—" : target;
-
-    $("availableMetric").textContent =
-      projectedStock === null ? "—" : projectedStock;
-
-    $("recommended").textContent =
-      qty === null ? "—" : qty;
-
-    if (!validDates) {
-      $("formula").textContent =
-        "Choose dates where order date ≤ expected arrival date < next arrival date.";
-
-      $("dateHint").textContent =
-        "Order date must be on or before expected arrival, and next arrival must be later than expected arrival.";
-    } else {
-      $("formula").textContent =
-        `Target ${target} − [current ${stock} − pre-arrival sales ${salesBeforeArrival} + incoming ${onWay}] = ${qty} pcs`;
-
-      $("dateHint").textContent =
-        `${daysBeforeArrival} day(s) from order date to expected arrival (order date included); ${coverageDays} day(s) from expected arrival to next arrival (expected arrival included). Orders on the way are counted as arriving before the selected expected arrival.`;
-    }
-
-    return {
-      stock,
-      onWay,
-      daily,
-      daysBeforeArrival,
-      coverageDays,
-      salesBeforeArrival,
-      projectedStock,
-      safety,
-      target,
-      qty,
-      validDates
-    };
-  }
-
-  function showStatus(id, message, type) {
-    const el = $(id);
-    el.textContent = message;
-    el.className = "status show " + type;
-  }
-
-  function setMode(mode) {
-    salesMode = mode;
-
-    $("manualMode").classList.toggle("active", mode === "manual");
-    $("averageMode").classList.toggle("active", mode === "average");
-
-    $("manualBox").classList.toggle("hidden", mode !== "manual");
-    $("averageBox").classList.toggle("hidden", mode !== "average");
-
-    if (mode === "average") {
-      calculateSalesAverage();
-    } else {
-      calculate();
-    }
-  }
-
-  $("manualMode").addEventListener("click", () => setMode("manual"));
-  $("averageMode").addEventListener("click", () => setMode("average"));
-
-  $("safetyStockMode").addEventListener("change", () => {
-    $("manualSafetyBox").classList.toggle(
-      "hidden",
-      $("safetyStockMode").value !== "manual"
-    );
-
-    calculate();
-  });
-
-  [
-    "orderDate",
-    "arrival",
-    "nextArrival",
-    "stock",
-    "onTheWay",
-    "manualSales",
-    "manualSafetyStock"
-  ].forEach(id => {
-    $(id).addEventListener("input", () => {
-      if (id === "orderDate" && salesMode === "average") {
-        calculateSalesAverage();
-      } else {
-        calculate();
-      }
-    });
-  });
-
-  // Convert Google Sheets dates into YYYY-MM-DD.
-  function normalizeSheetDate(value) {
-    const s = String(value || "").trim();
-
-    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
-      return s;
-    }
-
-    const d = new Date(s);
-
-    if (isNaN(d.getTime())) return "";
-
-    return localISO(d);
-  }
-
-  // Load sales data for the selected branch.
-  function loadBranchSales(branch) {
-    const requestId = ++salesLoadRequest;
-
-    salesRows = [];
-    loadedAverage = null;
-
-    $("averageSales").value = "Loading...";
-    $("averageHint").textContent = "Connecting to Google Sheets...";
-
-    $("salesInfo").textContent = "Loading " + branch + " sales...";
-    $("salesStatus").className = "status";
-
-    calculate();
-
-    return new Promise((resolve, reject) => {
-      const callbackName = "xmartSalesCallback" + requestId;
-      const script = document.createElement("script");
-
-      window[callbackName] = function(data) {
-        delete window[callbackName];
-        script.remove();
-
-        if (requestId !== salesLoadRequest) {
-          resolve();
-          return;
-        }
-
-        if (!data || !data.success) {
-          reject(new Error(data?.error || "Could not load sales data."));
-          return;
-        }
-
-        salesRows = (data.rows || [])
-          .map(row => ({
-            date: normalizeSheetDate(row.date),
-            qty: Number(row.salesQty)
-          }))
-          .filter(row =>
-            row.date &&
-            Number.isFinite(row.qty) &&
-            row.qty >= 0
-          );
-
-        $("salesInfo").textContent =
-          branch + " · " + salesRows.length + " sales records loaded.";
-
-        if (salesRows.length) {
-          showStatus(
-            "salesStatus",
-            branch + " sales data loaded successfully!",
-            "ok"
-          );
-
-          $("averageHint").textContent =
-            "Sales data is ready. Select a period and calculate the average.";
-        } else {
-          showStatus(
-            "salesStatus",
-            "No sales records found for " + branch + ".",
-            "warn"
-          );
-
-          $("averageHint").textContent =
-            "No recorded sales data is available for this branch.";
-        }
-
-        if (salesMode === "average") {
-          calculateSalesAverage();
-        } else {
-          calculate();
-        }
-
-        resolve(data);
-      };
-
-      script.onerror = function() {
-        delete window[callbackName];
-        script.remove();
-
-        if (requestId === salesLoadRequest) {
-          $("salesInfo").textContent =
-            "Unable to connect to Google Sheets.";
-
-          showStatus(
-            "salesStatus",
-            "Connection failed. Please refresh the page and try again.",
-            "err"
-          );
-
-          $("averageSales").value = "Unavailable";
-
-          $("averageHint").textContent =
-            "Please check your internet connection or contact Admin.";
-
-          calculate();
-        }
-
-        reject(new Error("Google Sheets connection failed."));
-      };
-
-      script.src =
-        APPS_SCRIPT_URL +
-        "?branch=" + encodeURIComponent(branch) +
-        "&callback=" + callbackName +
-        "&_=" + Date.now();
-
-      document.body.appendChild(script);
-    });
-  }
-
-  // Calculate the average from recorded sales dates.
-  function calculateSalesAverage() {
-    if (!salesRows.length) {
-      loadedAverage = null;
-      $("averageSales").value = "No data";
-
-      $("averageHint").textContent =
-        "No sales data is available. Please select another branch or use manual input.";
-
-      calculate();
-      return;
-    }
-
-    const anchor =
-      parseISO($("orderDate").value) ||
-      parseISO(localISO());
-
-    const period = Number($("averageDays").value);
-
-    const start = new Date(anchor);
-    start.setDate(start.getDate() - (period - 1));
-
-    const startISO = localISO(start);
-    const endISO = localISO(anchor);
-
-    const totalsByDate = new Map();
-
-    salesRows.forEach(row => {
-      if (row.date >= startISO && row.date <= endISO) {
-        totalsByDate.set(
-          row.date,
-          (totalsByDate.get(row.date) || 0) + row.qty
-        );
-      }
-    });
-
-    if (!totalsByDate.size) {
-      loadedAverage = null;
-      $("averageSales").value = "No data";
-
-      $("averageHint").textContent =
-        `No recorded sales found between ${startISO} and ${endISO}.`;
-
-      calculate();
-      return;
-    }
-
-    const total = [...totalsByDate.values()]
-      .reduce((sum, n) => sum + n, 0);
-
-    const recordedDays = totalsByDate.size;
-
-    loadedAverage = total / recordedDays;
-
-    $("averageSales").value =
-      loadedAverage.toFixed(2) + " pcs/day";
-
-    $("averageHint").textContent =
-      `${total} pcs total ÷ ${recordedDays} recorded sales days (${startISO} to ${endISO}).`;
-
-    calculate();
-  }
-
-  $("loadAverage").addEventListener(
-    "click",
-    calculateSalesAverage
-  );
-
-  $("averageDays").addEventListener("change", () => {
-    calculateSalesAverage();
-  });
-
-  // When the branch changes, load its own sales data.
-  $("branch").addEventListener("change", async () => {
-    const branch = $("branch").value;
-
-    try {
-      await loadBranchSales(branch);
-    } catch (error) {
-      console.error(error);
-    }
-  });
-
-  // Initialize calculator.
-  const today = localISO();
-
-  $("orderDate").value = today;
-  $("arrival").value = "";
-  $("nextArrival").value = "";
-
+  salesCache[code] = map;
+  return map;
+}
+
+let sheetAvg = null;
+async function refreshSheetAverage(){
+  const code = $("branch").value;
+  const n = +$("avgDays").value;
+  setSheetStatus("info", `Loading ${code} sales…`);
+  $("avgOut").value = "—";
+  sheetAvg = null;
   calculate();
+  try {
+    const map = await loadBranch(code);
+    if (code !== $("branch").value) return;          // branch changed while loading
+    if (!map.size) { setSheetStatus("warn", `No sales rows found in “${code} Sales”. Use manual input or fill in the sheet.`); return; }
 
-  // Automatically load the default branch.
-  loadBranchSales($("branch").value).catch(console.error);
+    const dates = [...map.keys()].sort();
+    const latest = fromISO(dates[dates.length-1]);
+    const start = addDays(latest, -(n-1));
+    let sum = 0, count = 0;
+    for (let i = 0; i < n; i++) {
+      const k = toISO(addDays(start, i));
+      if (map.has(k)) { sum += map.get(k); count++; }
+    }
+    sheetAvg = count ? sum / count : null;
+    $("avgOut").value = sheetAvg == null ? "—" : r1(sheetAvg);
 
+    const gap = daysBetween(latest, today);
+    let msg = `${code}: ${count} of ${n} days with data (${fmtDate(start)} – ${fmtDate(latest)}), total ${pcs(sum)}.`;
+    if (count < n) msg += " Missing days are skipped, not counted as 0.";
+    if (gap > 2) { setSheetStatus("warn", msg + ` Latest data is ${gap} days old — please update the sheet.`); }
+    else setSheetStatus("ok", msg);
+  } catch (e) {
+    setSheetStatus("err", `${e.message} Make sure the sheet is shared as “Anyone with the link – Viewer”, or type sales manually.`);
+  }
+  calculate();
+}
+function setSheetStatus(kind, text){ const s=$("sheetStatus"); s.className = "status " + kind; s.textContent = text; }
+
+/* ===== calculation ===== */
+let lastSummary = "";
+function calculate(){
+  const order = fromISO($("orderDate").value);
+  const arr   = fromISO($("arrival").value);
+  const next  = fromISO($("nextArrival").value);
+
+  // weekday labels
+  [["orderDay",order],["arrivalDay",arr],["nextDay",next]].forEach(([id,d]) => {
+    $(id).innerHTML = d ? (d.getDay()===0 ? `<b>${WEEKDAYS[0]}</b>` : WEEKDAYS[d.getDay()]) : "";
+  });
+
+  const avg = mode === "sheet" ? sheetAvg : num($("manualSales").value);
+  const avgR = avg == null ? null : r1(avg);
+
+  // safety rule
+  const sm = $("safetyMode").value;
+  $("manualSafetyBox").classList.toggle("hidden", sm !== "manual");
+  let safetyDays = null, safetyLabel = "";
+  if (sm === "auto") {
+    const isSun = arr && arr.getDay() === 0;
+    safetyDays = isSun ? SUNDAY_SAFETY_DAYS : NORMAL_SAFETY_DAYS;
+    safetyLabel = `${safetyDays} day (arrival is ${arr ? WEEKDAYS[arr.getDay()] : "—"})`;
+    $("safetyHint").textContent = arr
+      ? `Arrival falls on ${WEEKDAYS[arr.getDay()]} → ${safetyDays} day of sales as safety stock.`
+      : "Pick an arrival date.";
+  } else if (sm === "manual") {
+    safetyLabel = "manual";
+    $("safetyHint").textContent = "Fixed number of pieces you type in.";
+  } else {
+    safetyDays = +sm;
+    safetyLabel = `${safetyDays} day`;
+    $("safetyHint").textContent = `${safetyDays} day of sales as safety stock, every day.`;
+  }
+
+  // validation
+  const errs = [];
+  if (!order || !arr || !next) errs.push("Fill in all three dates.");
+  else {
+    if (daysBetween(order, arr) < 0) errs.push("Arrival date can't be before the order date.");
+    if (daysBetween(arr, next) < 1) errs.push("Next arrival must be at least 1 day after arrival.");
+  }
+  if (avgR == null) errs.push(mode === "sheet" ? "Waiting for the sales average from the sheet." : "Enter average daily sales.");
+
+  const err = $("formError");
+  if (errs.length) {
+    err.textContent = errs.join(" ");
+    err.classList.remove("hidden");
+    $("breakdown").innerHTML = "";
+    $("orderQty").innerHTML = "—<span>pcs</span>";
+    $("orderNote").textContent = "Fill in the form to calculate.";
+    $("orderBox").classList.remove("zero");
+    lastSummary = "";
+    return;
+  }
+  err.classList.add("hidden");
+
+  // all lines are whole pieces so the breakdown adds up exactly
+  const d1 = daysBetween(order, arr);
+  const d2 = daysBetween(arr, next);
+  const stock    = Math.round(num($("stock").value));
+  const onWay    = Math.round(num($("onTheWay").value));
+  const have     = stock + onWay;
+  const sellBefore = Math.round(avgR * d1);
+  const leftAtArr  = Math.max(0, have - sellBefore);
+  const sellCover  = Math.round(avgR * d2);
+  const safety     = sm === "manual" ? Math.round(num($("manualSafety").value)) : Math.ceil(avgR * safetyDays);
+  const need       = sellCover + safety;
+  const qty        = Math.max(0, need - leftAtArr);
+
+  const row = (label, sub, val, cls="") =>
+    `<tr class="${cls}"><td>${label}${sub ? `<span class="sub">${sub}</span>` : ""}</td><td>${val}</td></tr>`;
+
+  $("breakdown").innerHTML =
+    row("Stock now + on the way", `${stock} + ${onWay}`, pcs(have)) +
+    row("Sold before arrival", `${avgR}/day × ${d1} day${d1===1?"":"s"}`, "− " + pcs(sellBefore), "minus") +
+    row("Left when bread arrives", have - sellBefore < 0 ? "Stock runs out before arrival" : "", pcs(leftAtArr)) +
+    row("Sales until next arrival", `${avgR}/day × ${d2} day${d2===1?"":"s"}`, pcs(sellCover)) +
+    row("Safety stock", sm === "manual" ? "Manual" : `${avgR}/day × ${safetyLabel}, rounded up`, pcs(safety)) +
+    row("Order", `${pcs(need)} needed − ${pcs(leftAtArr)} left`, pcs(qty), "total");
+
+  $("orderQty").innerHTML = `${qty.toLocaleString("en-US")}<span>pcs</span>`;
+  $("orderBox").classList.toggle("zero", qty === 0);
+  $("orderNote").textContent = qty === 0
+    ? "Stock is enough until the next arrival. No order needed."
+    : `Arrives ${fmtDate(arr)}, covers until ${fmtDate(next)}.`;
+  if (have - sellBefore < 0) $("orderNote").textContent += " ⚠ Stock may run out before this order arrives.";
+
+  lastSummary =
+`X MART Bread Order — ${$("branch").value}
+Order date: ${fmtDate(order)}
+Arrival: ${fmtDate(arr)} | Next arrival: ${fmtDate(next)}
+Stock now: ${stock} pcs | On the way: ${onWay} pcs
+Avg sales: ${avgR} pcs/day
+Safety stock: ${safety} pcs
+ORDER: ${qty} pcs`;
+}
+
+/* ===== events ===== */
+function setMode(m){
+  mode = m;
+  $("modeSheet").classList.toggle("on", m === "sheet");
+  $("modeManual").classList.toggle("on", m === "manual");
+  $("sheetBox").classList.toggle("hidden", m !== "sheet");
+  $("manualBox").classList.toggle("hidden", m !== "manual");
+  if (m === "sheet" && sheetAvg == null) refreshSheetAverage(); else calculate();
+}
+$("modeSheet").onclick  = () => setMode("sheet");
+$("modeManual").onclick = () => setMode("manual");
+
+$("branch").addEventListener("change", () => {
+  try { localStorage.setItem("xmart-branch", $("branch").value); } catch(e){}
+  if (mode === "sheet") refreshSheetAverage(); else calculate();
+});
+$("avgDays").addEventListener("change", refreshSheetAverage);
+
+// when arrival changes, push next arrival forward if it's no longer after it
+$("arrival").addEventListener("change", () => {
+  const a = fromISO($("arrival").value), n = fromISO($("nextArrival").value);
+  if (a && (!n || daysBetween(a, n) < 1)) $("nextArrival").value = toISO(addDays(a, 1));
+});
+
+["orderDate","arrival","nextArrival","stock","onTheWay","manualSales","safetyMode","manualSafety"]
+  .forEach(id => $(id).addEventListener("input", calculate));
+
+$("copyBtn").onclick = async () => {
+  if (!lastSummary) return;
+  const b = $("copyBtn");
+  try { await navigator.clipboard.writeText(lastSummary); b.textContent = "Copied ✓"; }
+  catch(e){ b.textContent = "Couldn't copy — select manually"; }
+  setTimeout(() => b.textContent = "Copy summary", 1600);
+};
+
+refreshSheetAverage();
 </script>
 </body>
 </html>
